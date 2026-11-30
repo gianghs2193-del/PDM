@@ -1,8 +1,4 @@
-"""App Streamlit giới thiệu dự án: Tai nạn giao thông đường bộ Việt Nam (2020 – 8 tháng 2022).
 
-Chạy (từ thư mục D:/PDM):
-    .venv/Scripts/streamlit run TNGT.py
-"""
 import sys
 
 import streamlit as st
@@ -27,8 +23,14 @@ trang = st.navigation(
             st.Page("app_pages/kham_pha.py", title="Khám phá nhanh", icon=":material/bar_chart:"),
             st.Page("app_pages/tu_dien.py", title="Từ điển & tải về", icon=":material/menu_book:"),
         ],
-        "Bước 3 – Xây dựng mô hình": [
-            st.Page("app_pages/mo_hinh.py", title="Mô hình", icon=":material/model_training:"),
+        "Bước 2 – Tiền xử lý": [
+            st.Page("app_pages/tien_xu_ly.py", title="Tiền xử lý dữ liệu", icon=":material/cleaning_services:"),
+        ],
+        "Bước 3 – Xử lý dữ liệu": [
+            st.Page("app_pages/xu_ly.py", title="Gộp tuyến và phân tích", icon=":material/merge_type:"),
+        ],
+        "Bước 4 – Mô hình hoá": [
+            st.Page("app_pages/phan_cum.py", title="Phân cụm tuyến đường", icon=":material/route:"),
         ],
     }
 )
