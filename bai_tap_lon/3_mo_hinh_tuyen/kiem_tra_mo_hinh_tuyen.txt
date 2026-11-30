@@ -1,0 +1,75 @@
+BÁO CÁO MÔ HÌNH K-MEANS: TUYẾN ĐƯỜNG NGUY HIỂM / TRUNG BÌNH / ÍT NGUY HIỂM
+======================================================================
+
+[K] CHỌN SỐ CỤM (446 tuyến, đặc trưng log(1 + nạn nhân/tháng))
+      K   inertia  silhouette  Davies–Bouldin  cụm nhỏ nhất
+      2     25.72       0.664           0.516           117
+      3     12.32       0.632           0.502            51
+      4      8.16       0.623           0.486             9
+      5      5.17       0.548           0.529             9
+      6      3.50       0.544           0.524             9
+    K = 3: hội tụ sau 5 vòng; tâm (log) 0.41, 0.93, 1.64 = 0.51, 1.53, 4.13 nạn nhân/tháng
+    Inertia K-Means 12.3247, tối ưu chính xác 12.3247 (lệch 0.0000%, 50 lần khởi tạo)
+
+[A] GÁN NHÃN BẰNG PHÂN CỤM: tuyến ≥ 10 vụ, 15/12/2019 – 14/08/2022 (32 tháng)
+    446 tuyến, 15,361 vụ, 63 tỉnh
+    cách gán nhãn                   Ít NH    TB    NH   ngưỡng (nạn nhân/tháng)
+    K-Means, log nạn nhân/tháng       266   129    51   Ít nguy hiểm ≤ 0.96 < Trung bình ≤ 2.60 < Nguy hiểm
+    Chia 3 nhóm bằng nhau             154   144   148   Ít nguy hiểm ≤ 0.53 < Trung bình ≤ 1.19 < Nguy hiểm
+    Theo loại tuyến (số tuyến nguy hiểm / tổng):
+      Cao tốc                0 /   1
+      Quốc lộ               41 / 182
+      Đường Hồ Chí Minh      5 /  14
+      Đường huyện            0 /   4
+      Đường phố / khác       3 / 164
+      Đường tỉnh             2 /  81
+    10 tuyến nguy hiểm nhất:
+       1. Tiền Giang | ql1a               356 vụ, 198 chết, 182 bị thương -> 11.88 nạn nhân/tháng
+       2. Hồ Chí Minh | ql1a              522 vụ, 135 chết, 222 bị thương -> 11.16 nạn nhân/tháng
+       3. Bình Thuận | ql1a               270 vụ, 220 chết, 109 bị thương -> 10.28 nạn nhân/tháng
+       4. Thừa Thiên Huế | ql1a           262 vụ, 130 chết, 171 bị thương ->  9.41 nạn nhân/tháng
+       5. Thanh Hóa | ql1a                225 vụ,  73 chết, 151 bị thương ->  7.00 nạn nhân/tháng
+       6. Bình Dương | ql13               194 vụ,  77 chết, 141 bị thương ->  6.81 nạn nhân/tháng
+       7. Bình Phước | ql14               141 vụ, 116 chết,  92 bị thương ->  6.50 nạn nhân/tháng
+       8. Bình Dương | dt741              144 vụ,  84 chết, 100 bị thương ->  5.75 nạn nhân/tháng
+       9. Gia Lai | ql19                  118 vụ,  72 chết, 110 bị thương ->  5.69 nạn nhân/tháng
+      10. Bà Rịa - Vũng Tàu | ql51        123 vụ,  99 chết,  58 bị thương ->  4.91 nạn nhân/tháng
+
+[A2] HỒ SƠ TỪNG CỤM (446 tuyến, 15/12/2019 – 14/08/2022)
+    cụm            tuyến   vụ TB  chết TB   BT TB  NN/tháng  % vụ có chết  tổng chết  tổng BT
+    Ít nguy hiểm     266    15.3      6.6    10.2      0.52          43%   1744 (22%)  2719 (26%)
+    Trung bình       129    40.9     20.8    29.4      1.57          49%   2685 (34%)  3792 (37%)
+    Nguy hiểm         51   118.3     67.0    74.3      4.42          56%   3419 (44%)  3787 (37%)
+    Kruskal–Wallis số vụ        : H =  319.6, p = 4.0e-70 (ba cụm khác nhau nếu p < 0,05)
+    Kruskal–Wallis số chết      : H =  271.7, p = 9.9e-60 (ba cụm khác nhau nếu p < 0,05)
+    Kruskal–Wallis số bị thương : H =  294.5, p = 1.1e-64 (ba cụm khác nhau nếu p < 0,05)
+    Nhóm Nguy hiểm: 51 tuyến ở 34 tỉnh; theo loại tuyến: Quốc lộ 41, Đường Hồ Chí Minh 5, Đường phố / khác 3, Đường tỉnh 2
+    Nhóm theo từng năm (cùng ngưỡng 0.96 / 2.60 nạn nhân/tháng):
+      năm     Ít nguy hiểm    Trung bình     Nguy hiểm
+      2020             240           140            66
+      2021             286           113            47
+      2022             268           128            50
+      2020 -> 2021: giữ nhóm 70%, lên nhóm 35, xuống nhóm 97 tuyến
+      2021 -> 2022: giữ nhóm 79%, lên nhóm 58, xuống nhóm 36 tuyến
+      Nguy hiểm cả 3 năm: 34 tuyến
+
+[E] ĐÁNH GIÁ: K-MEANS SO VỚI CÁC MÔ HÌNH PHÂN CỤM KHÁC (446 tuyến, cùng đặc trưng log(1 + nạn nhân/tháng))
+    mô hình               cỡ 3 cụm silhouette   DBI     CH ARI/KM giữ nhãn kappa   (độ bền: 518 tuyến, gán riêng 2020 và 2021)
+    K-Means             266/129/51      0.632 0.502   1314   1.00      64%  0.52
+    AHC Ward            286/110/50      0.633 0.497   1285   0.85      56%  0.43
+    AHC average           380/57/9      0.620 0.463    501   0.36      88%  0.68
+    GMM                 256/125/65      0.620 0.509   1282   0.88      77%  0.62
+    Chia 3 nhóm đều    154/144/148      0.462 0.599    617   0.40      53%  0.41
+    -> Chất lượng cụm: K-Means, AHC Ward, GMM gần như ngang nhau (K-Means có CH cao nhất).
+       GMM bền theo thời gian hơn K-Means; AHC average bền nhưng dồn gần hết tuyến vào một cụm.
+       Giữ K-Means: CH cao nhất, ranh giới cứng dễ giải thích (một ngưỡng nạn nhân/tháng), đúng phạm vi bài.
+  Đánh giá theo mục tiêu (tìm tuyến cần ưu tiên):
+    Nhóm Nguy hiểm: 51 / 446 tuyến (11%) nắm 44% số người chết và 40% số nạn nhân của các tuyến được gán nhãn
+    Tuyến Nguy hiểm giữ nhãn Nguy hiểm: cả 3 năm 34, ít nhất 2 năm 46, chỉ 1 năm hoặc không năm nào 5
+    Giới hạn: 66 tuyến Ít nguy hiểm vẫn có từ 10 người chết (nhiều nhất 21): nhãn đo tổng nạn nhân mỗi tháng, không riêng số chết
+
+[F] LƯU MÔ HÌNH ĐỂ TRIỂN KHAI
+    Đã lưu mo_hinh_k_means.joblib: ngưỡng 0.96 và 2.60 nạn nhân/tháng, scikit-learn 1.9.1
+    Nạp lại và gán nhãn 446 tuyến: khớp 100% với nhãn vừa gán
+
+    mo_hinh_tuyen: chon_k, nhan_tuyen, ho_so_cum, chuyen_nhom, nhan_theo_nam, danh_gia_mo_hinh

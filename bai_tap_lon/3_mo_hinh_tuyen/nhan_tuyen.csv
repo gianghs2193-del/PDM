@@ -1,0 +1,447 @@
+﻿hang,tinh,ten_chuan,loai_tuyen,vung,so_vu,so_chet,so_bi_thuong,nan_nhan_thang,ti_le_co_chet,nhan,nhan_chia_deu
+1,Tiền Giang,ql1a,Quốc lộ,Nam Bộ,356,198,182,11.875,0.5337078651685393,Nguy hiểm,Nguy hiểm
+2,Hồ Chí Minh,ql1a,Quốc lộ,Nam Bộ,522,135,222,11.15625,0.24904214559386972,Nguy hiểm,Nguy hiểm
+3,Bình Thuận,ql1a,Quốc lộ,Duyên hải miền Trung,270,220,109,10.28125,0.762962962962963,Nguy hiểm,Nguy hiểm
+4,Thừa Thiên Huế,ql1a,Quốc lộ,Duyên hải miền Trung,262,130,171,9.40625,0.4618320610687023,Nguy hiểm,Nguy hiểm
+5,Thanh Hóa,ql1a,Quốc lộ,Duyên hải miền Trung,225,73,151,7.0,0.3111111111111111,Nguy hiểm,Nguy hiểm
+6,Bình Dương,ql13,Quốc lộ,Nam Bộ,194,77,141,6.8125,0.3711340206185567,Nguy hiểm,Nguy hiểm
+7,Bình Phước,ql14,Quốc lộ,Nam Bộ,141,116,92,6.5,0.7730496453900709,Nguy hiểm,Nguy hiểm
+8,Bình Dương,dt741,Đường tỉnh,Nam Bộ,144,84,100,5.75,0.5555555555555556,Nguy hiểm,Nguy hiểm
+9,Gia Lai,ql19,Quốc lộ,Tây Nguyên,118,72,110,5.6875,0.5677966101694916,Nguy hiểm,Nguy hiểm
+10,Bà Rịa - Vũng Tàu,ql51,Quốc lộ,Nam Bộ,123,99,58,4.90625,0.7723577235772358,Nguy hiểm,Nguy hiểm
+11,Lâm Đồng,ql20,Quốc lộ,Tây Nguyên,126,87,68,4.84375,0.6349206349206349,Nguy hiểm,Nguy hiểm
+12,Tiền Giang,ql50,Quốc lộ,Nam Bộ,108,69,75,4.5,0.6203703703703703,Nguy hiểm,Nguy hiểm
+13,Quảng Nam,ql1a,Quốc lộ,Duyên hải miền Trung,107,75,68,4.46875,0.6822429906542056,Nguy hiểm,Nguy hiểm
+14,Quảng Bình,ql1a,Quốc lộ,Duyên hải miền Trung,120,73,66,4.34375,0.5833333333333334,Nguy hiểm,Nguy hiểm
+15,Phú Yên,ql1a,Quốc lộ,Duyên hải miền Trung,110,79,60,4.34375,0.6545454545454545,Nguy hiểm,Nguy hiểm
+16,Hà Tĩnh,ql1a,Quốc lộ,Duyên hải miền Trung,115,94,44,4.3125,0.7739130434782608,Nguy hiểm,Nguy hiểm
+17,Quảng Ngãi,ql1a,Quốc lộ,Duyên hải miền Trung,105,53,83,4.25,0.49523809523809526,Nguy hiểm,Nguy hiểm
+18,Hà Nội,ql32,Quốc lộ,Bắc,102,50,82,4.125,0.43137254901960786,Nguy hiểm,Nguy hiểm
+19,Nghệ An,ql1a,Quốc lộ,Duyên hải miền Trung,105,55,75,4.0625,0.49523809523809526,Nguy hiểm,Nguy hiểm
+20,Gia Lai,duong ho chi minh,Đường Hồ Chí Minh,Tây Nguyên,96,66,61,3.96875,0.59375,Nguy hiểm,Nguy hiểm
+21,Khánh Hòa,ql1a,Quốc lộ,Duyên hải miền Trung,95,99,28,3.96875,0.9578947368421052,Nguy hiểm,Nguy hiểm
+22,Hòa Bình,ql6,Quốc lộ,Bắc,90,48,77,3.90625,0.5,Nguy hiểm,Nguy hiểm
+23,Quảng Trị,ql9,Quốc lộ,Duyên hải miền Trung,87,63,58,3.78125,0.6666666666666666,Nguy hiểm,Nguy hiểm
+24,Đắk Nông,duong ho chi minh,Đường Hồ Chí Minh,Tây Nguyên,91,58,63,3.78125,0.5384615384615384,Nguy hiểm,Nguy hiểm
+25,Quảng Trị,ql1a,Quốc lộ,Duyên hải miền Trung,110,67,54,3.78125,0.5909090909090909,Nguy hiểm,Nguy hiểm
+26,Ninh Thuận,ql1a,Quốc lộ,Duyên hải miền Trung,100,49,71,3.75,0.44,Nguy hiểm,Nguy hiểm
+27,Gia Lai,ql25,Quốc lộ,Tây Nguyên,71,69,49,3.6875,0.7887323943661971,Nguy hiểm,Nguy hiểm
+28,Bình Dương,my phuoc tan van,Đường phố / khác,Nam Bộ,120,53,65,3.6875,0.4166666666666667,Nguy hiểm,Nguy hiểm
+29,Tuyên Quang,ql2,Quốc lộ,Bắc,91,29,88,3.65625,0.3076923076923077,Nguy hiểm,Nguy hiểm
+30,Quảng Ninh,ql18,Quốc lộ,Bắc,90,50,65,3.59375,0.5,Nguy hiểm,Nguy hiểm
+31,Kon Tum,duong ho chi minh,Đường Hồ Chí Minh,Tây Nguyên,79,77,38,3.59375,0.9113924050632911,Nguy hiểm,Nguy hiểm
+32,Sóc Trăng,ql1a,Quốc lộ,Nam Bộ,83,44,70,3.5625,0.5180722891566265,Nguy hiểm,Nguy hiểm
+33,Bắc Giang,ql31,Quốc lộ,Bắc,82,37,76,3.53125,0.4146341463414634,Nguy hiểm,Nguy hiểm
+34,Bình Phước,ql13,Quốc lộ,Nam Bộ,72,54,55,3.40625,0.6805555555555556,Nguy hiểm,Nguy hiểm
+35,Hồ Chí Minh,pham van dong,Đường phố / khác,Nam Bộ,119,24,82,3.3125,0.20168067226890757,Nguy hiểm,Nguy hiểm
+36,Đồng Nai,ql1a,Quốc lộ,Nam Bộ,82,63,42,3.28125,0.7317073170731707,Nguy hiểm,Nguy hiểm
+37,Thanh Hóa,ql217,Quốc lộ,Duyên hải miền Trung,81,27,77,3.25,0.2962962962962963,Nguy hiểm,Nguy hiểm
+38,Vĩnh Long,ql1a,Quốc lộ,Nam Bộ,81,53,50,3.21875,0.6419753086419753,Nguy hiểm,Nguy hiểm
+39,Bình Định,ql1a,Quốc lộ,Duyên hải miền Trung,75,67,36,3.21875,0.7866666666666666,Nguy hiểm,Nguy hiểm
+40,Bình Dương,dt743,Đường tỉnh,Nam Bộ,74,15,84,3.09375,0.16216216216216217,Nguy hiểm,Nguy hiểm
+41,Thanh Hóa,duong ho chi minh,Đường Hồ Chí Minh,Duyên hải miền Trung,75,32,67,3.09375,0.38666666666666666,Nguy hiểm,Nguy hiểm
+42,Thái Bình,ql10,Quốc lộ,Bắc,68,39,58,3.03125,0.5147058823529411,Nguy hiểm,Nguy hiểm
+43,Đắk Lắk,ql26,Quốc lộ,Tây Nguyên,75,59,38,3.03125,0.6933333333333334,Nguy hiểm,Nguy hiểm
+44,Hà Nội,ql1a,Quốc lộ,Bắc,87,42,52,2.9375,0.47126436781609193,Nguy hiểm,Nguy hiểm
+45,Hồ Chí Minh,ql22,Quốc lộ,Nam Bộ,103,35,57,2.875,0.3300970873786408,Nguy hiểm,Nguy hiểm
+46,Bắc Kạn,ql3,Quốc lộ,Bắc,65,35,56,2.84375,0.47692307692307695,Nguy hiểm,Nguy hiểm
+47,Bà Rịa - Vũng Tàu,30 4,Đường phố / khác,Nam Bộ,106,27,64,2.84375,0.24528301886792453,Nguy hiểm,Nguy hiểm
+48,Quảng Bình,duong ho chi minh,Đường Hồ Chí Minh,Duyên hải miền Trung,34,36,52,2.75,0.6176470588235294,Nguy hiểm,Nguy hiểm
+49,Bà Rịa - Vũng Tàu,ql55,Quốc lộ,Nam Bộ,60,44,44,2.75,0.6833333333333333,Nguy hiểm,Nguy hiểm
+50,Bến Tre,ql60,Quốc lộ,Nam Bộ,77,66,22,2.75,0.8051948051948052,Nguy hiểm,Nguy hiểm
+51,Bến Tre,ql57,Quốc lộ,Nam Bộ,60,53,31,2.625,0.85,Nguy hiểm,Nguy hiểm
+52,Bà Rịa - Vũng Tàu,ql56,Quốc lộ,Nam Bộ,53,26,57,2.59375,0.4716981132075472,Trung bình,Nguy hiểm
+53,Bình Dương,dt743a,Đường tỉnh,Nam Bộ,59,16,66,2.5625,0.23728813559322035,Trung bình,Nguy hiểm
+54,Đồng Nai,ql20,Quốc lộ,Nam Bộ,62,59,22,2.53125,0.8870967741935484,Trung bình,Nguy hiểm
+55,Đắk Lắk,duong ho chi minh,Đường Hồ Chí Minh,Tây Nguyên,62,43,38,2.53125,0.6935483870967742,Trung bình,Nguy hiểm
+56,Hồ Chí Minh,nguyen van linh,Đường phố / khác,Nam Bộ,103,29,49,2.4375,0.2815533980582524,Trung bình,Nguy hiểm
+57,Yên Bái,ql32,Quốc lộ,Bắc,47,18,60,2.4375,0.3617021276595745,Trung bình,Nguy hiểm
+58,Nghệ An,ql7,Quốc lộ,Duyên hải miền Trung,52,36,42,2.4375,0.6153846153846154,Trung bình,Nguy hiểm
+59,Hồ Chí Minh,ql50,Quốc lộ,Nam Bộ,69,39,39,2.4375,0.5362318840579711,Trung bình,Nguy hiểm
+60,Bắc Giang,dt293,Đường tỉnh,Bắc,67,26,51,2.40625,0.3582089552238806,Trung bình,Nguy hiểm
+61,Bình Dương,dt747,Đường tỉnh,Nam Bộ,68,34,43,2.40625,0.5,Trung bình,Nguy hiểm
+62,Thanh Hóa,ql47,Quốc lộ,Duyên hải miền Trung,61,21,56,2.40625,0.3442622950819672,Trung bình,Nguy hiểm
+63,Bắc Giang,ql17,Quốc lộ,Bắc,60,31,44,2.34375,0.5,Trung bình,Nguy hiểm
+64,Quảng Bình,ql12a,Quốc lộ,Duyên hải miền Trung,52,25,50,2.34375,0.4230769230769231,Trung bình,Nguy hiểm
+65,Ninh Bình,ql1a,Quốc lộ,Bắc,63,24,49,2.28125,0.3333333333333333,Trung bình,Nguy hiểm
+66,Bình Dương,dt746,Đường tỉnh,Nam Bộ,59,14,58,2.25,0.23728813559322035,Trung bình,Nguy hiểm
+67,Kiên Giang,ql80,Quốc lộ,Nam Bộ,58,49,21,2.1875,0.7931034482758621,Trung bình,Nguy hiểm
+68,Lạng Sơn,ql1a,Quốc lộ,Bắc,57,52,17,2.15625,0.8771929824561403,Trung bình,Nguy hiểm
+69,Hà Nam,ql1a,Quốc lộ,Bắc,54,26,43,2.15625,0.48148148148148145,Trung bình,Nguy hiểm
+70,Hà Nội,duong ho chi minh,Đường Hồ Chí Minh,Bắc,49,30,38,2.125,0.4489795918367347,Trung bình,Nguy hiểm
+71,Thanh Hóa,ql45,Quốc lộ,Duyên hải miền Trung,57,18,49,2.09375,0.2982456140350877,Trung bình,Nguy hiểm
+72,Hồ Chí Minh,vo van kiet,Đường phố / khác,Nam Bộ,78,23,43,2.0625,0.2948717948717949,Trung bình,Nguy hiểm
+73,Bắc Giang,dt295,Đường tỉnh,Bắc,55,26,39,2.03125,0.43636363636363634,Trung bình,Nguy hiểm
+74,Bắc Giang,ql37,Quốc lộ,Bắc,54,31,34,2.03125,0.5555555555555556,Trung bình,Nguy hiểm
+75,Thái Nguyên,ql3,Quốc lộ,Bắc,56,20,44,2.0,0.32142857142857145,Trung bình,Nguy hiểm
+76,Bình Thuận,ql55,Quốc lộ,Duyên hải miền Trung,48,27,37,2.0,0.5416666666666666,Trung bình,Nguy hiểm
+77,Đồng Nai,ql51,Quốc lộ,Nam Bộ,55,42,22,2.0,0.6909090909090909,Trung bình,Nguy hiểm
+78,Gia Lai,truong son dong,Đường phố / khác,Tây Nguyên,39,28,36,2.0,0.6410256410256411,Trung bình,Nguy hiểm
+79,Phú Yên,ql29,Quốc lộ,Duyên hải miền Trung,39,26,37,1.96875,0.5897435897435898,Trung bình,Nguy hiểm
+80,Bến Tre,ql57b,Quốc lộ,Nam Bộ,49,45,17,1.9375,0.8163265306122449,Trung bình,Nguy hiểm
+81,Quảng Nam,ql14e,Quốc lộ,Duyên hải miền Trung,37,21,40,1.90625,0.5135135135135135,Trung bình,Nguy hiểm
+82,Thừa Thiên Huế,ql49b,Quốc lộ,Duyên hải miền Trung,46,24,37,1.90625,0.45652173913043476,Trung bình,Nguy hiểm
+83,Ninh Bình,ql12b,Quốc lộ,Bắc,49,13,48,1.90625,0.2653061224489796,Trung bình,Nguy hiểm
+84,Thái Nguyên,ql37,Quốc lộ,Bắc,35,16,45,1.90625,0.4,Trung bình,Nguy hiểm
+85,Cao Bằng,ql3,Quốc lộ,Bắc,39,23,36,1.84375,0.5384615384615384,Trung bình,Nguy hiểm
+86,Vĩnh Long,ql53,Quốc lộ,Nam Bộ,40,30,29,1.84375,0.675,Trung bình,Nguy hiểm
+87,Đắk Lắk,ql14,Quốc lộ,Tây Nguyên,40,34,25,1.84375,0.775,Trung bình,Nguy hiểm
+88,Bình Định,ql19,Quốc lộ,Duyên hải miền Trung,46,37,21,1.8125,0.782608695652174,Trung bình,Nguy hiểm
+89,Hà Nội,ql3,Quốc lộ,Bắc,50,31,26,1.78125,0.58,Trung bình,Nguy hiểm
+90,Hà Nội,ql21b,Quốc lộ,Bắc,44,23,34,1.78125,0.5227272727272727,Trung bình,Nguy hiểm
+91,Sơn La,ql6,Quốc lộ,Bắc,34,28,28,1.75,0.6470588235294118,Trung bình,Nguy hiểm
+92,Hòa Bình,duong ho chi minh,Đường Hồ Chí Minh,Bắc,40,41,15,1.75,0.85,Trung bình,Nguy hiểm
+93,Cà Mau,ql1a,Quốc lộ,Nam Bộ,46,10,46,1.75,0.1956521739130435,Trung bình,Nguy hiểm
+94,Tiền Giang,dt864,Đường tỉnh,Nam Bộ,50,32,23,1.71875,0.62,Trung bình,Nguy hiểm
+95,Cao Bằng,duong ho chi minh,Đường Hồ Chí Minh,Bắc,29,12,43,1.71875,0.3793103448275862,Trung bình,Nguy hiểm
+96,Đồng Tháp,ql30,Quốc lộ,Nam Bộ,47,36,18,1.6875,0.7659574468085106,Trung bình,Nguy hiểm
+97,Hải Dương,ql37,Quốc lộ,Bắc,41,35,19,1.6875,0.8292682926829268,Trung bình,Nguy hiểm
+98,Quảng Ngãi,ql24b,Quốc lộ,Duyên hải miền Trung,37,18,36,1.6875,0.4594594594594595,Trung bình,Nguy hiểm
+99,Hà Nội,ql6,Quốc lộ,Bắc,42,13,40,1.65625,0.2857142857142857,Trung bình,Nguy hiểm
+100,Hồ Chí Minh,nguyen van bua,Đường phố / khác,Nam Bộ,40,14,39,1.65625,0.35,Trung bình,Nguy hiểm
+101,Hồ Chí Minh,vo van van,Đường phố / khác,Nam Bộ,47,12,41,1.65625,0.2127659574468085,Trung bình,Nguy hiểm
+102,Hải Dương,ql5,Quốc lộ,Bắc,48,36,17,1.65625,0.7083333333333334,Trung bình,Nguy hiểm
+103,Sóc Trăng,quoc lo nam song hau,Đường phố / khác,Nam Bộ,32,32,20,1.625,0.9375,Trung bình,Nguy hiểm
+104,Hồ Chí Minh,tran van giau,Đường phố / khác,Nam Bộ,64,14,38,1.625,0.203125,Trung bình,Nguy hiểm
+105,Hồ Chí Minh,dt8,Đường tỉnh,Nam Bộ,53,26,26,1.625,0.4716981132075472,Trung bình,Nguy hiểm
+106,Bến Tre,ql57c,Quốc lộ,Nam Bộ,50,41,11,1.625,0.82,Trung bình,Nguy hiểm
+107,Bắc Giang,ql1a,Quốc lộ,Bắc,46,14,37,1.59375,0.30434782608695654,Trung bình,Nguy hiểm
+108,Hồ Chí Minh,dt15,Đường tỉnh,Nam Bộ,43,21,30,1.59375,0.46511627906976744,Trung bình,Nguy hiểm
+109,Hồ Chí Minh,dien bien phu,Đường phố / khác,Nam Bộ,63,9,41,1.5625,0.14285714285714285,Trung bình,Nguy hiểm
+110,Bình Thuận,ql28,Quốc lộ,Duyên hải miền Trung,32,24,26,1.5625,0.75,Trung bình,Nguy hiểm
+111,Yên Bái,ql37,Quốc lộ,Bắc,33,13,37,1.5625,0.3333333333333333,Trung bình,Nguy hiểm
+112,Bà Rịa - Vũng Tàu,my xuan hoa binh,Đường phố / khác,Nam Bộ,33,17,32,1.53125,0.48484848484848486,Trung bình,Nguy hiểm
+113,Kiên Giang,ql61,Quốc lộ,Nam Bộ,34,29,20,1.53125,0.7941176470588235,Trung bình,Nguy hiểm
+114,Long An,tphcm trung luong,Đường phố / khác,Nam Bộ,72,13,36,1.53125,0.16666666666666666,Trung bình,Nguy hiểm
+115,Vĩnh Long,ql54,Quốc lộ,Nam Bộ,34,19,29,1.5,0.5588235294117647,Trung bình,Nguy hiểm
+116,Bình Dương,dt744,Đường tỉnh,Nam Bộ,34,22,26,1.5,0.6176470588235294,Trung bình,Nguy hiểm
+117,Đồng Tháp,ql80,Quốc lộ,Nam Bộ,36,31,16,1.46875,0.8055555555555556,Trung bình,Nguy hiểm
+118,Bình Dương,ql1k,Quốc lộ,Nam Bộ,36,7,39,1.4375,0.19444444444444445,Trung bình,Nguy hiểm
+119,Hồ Chí Minh,xa lo ha noi,Đường phố / khác,Nam Bộ,95,17,29,1.4375,0.15789473684210525,Trung bình,Nguy hiểm
+120,Bà Rịa - Vũng Tàu,2 9,Đường phố / khác,Nam Bộ,44,15,30,1.40625,0.3409090909090909,Trung bình,Nguy hiểm
+121,Bình Dương,ql1a,Quốc lộ,Nam Bộ,57,9,36,1.40625,0.15789473684210525,Trung bình,Nguy hiểm
+122,Hải Phòng,ql10,Quốc lộ,Bắc,36,37,8,1.40625,0.9722222222222222,Trung bình,Nguy hiểm
+123,Bình Dương,dt743b,Đường tỉnh,Nam Bộ,40,9,35,1.375,0.2,Trung bình,Nguy hiểm
+124,Lào Cai,ql4d,Quốc lộ,Bắc,34,12,32,1.375,0.35294117647058826,Trung bình,Nguy hiểm
+125,Ninh Thuận,ql27,Quốc lộ,Duyên hải miền Trung,32,15,29,1.375,0.40625,Trung bình,Nguy hiểm
+126,Tây Ninh,ql22,Quốc lộ,Nam Bộ,36,19,24,1.34375,0.5277777777777778,Trung bình,Nguy hiểm
+127,Đà Nẵng,ql1a,Quốc lộ,Duyên hải miền Trung,33,18,25,1.34375,0.5151515151515151,Trung bình,Nguy hiểm
+128,Tiền Giang,dt865,Đường tỉnh,Nam Bộ,32,24,19,1.34375,0.71875,Trung bình,Nguy hiểm
+129,Hồ Chí Minh,huynh tan phat,Đường phố / khác,Nam Bộ,44,18,25,1.34375,0.4090909090909091,Trung bình,Nguy hiểm
+130,Thái Bình,ql39,Quốc lộ,Bắc,31,16,27,1.34375,0.4838709677419355,Trung bình,Nguy hiểm
+131,Hồ Chí Minh,binh quoi,Đường phố / khác,Nam Bộ,39,4,39,1.34375,0.10256410256410256,Trung bình,Nguy hiểm
+132,Tuyên Quang,ql2c,Quốc lộ,Bắc,34,18,24,1.3125,0.5,Trung bình,Nguy hiểm
+133,Bình Thuận,dt766,Đường tỉnh,Duyên hải miền Trung,39,15,27,1.3125,0.3333333333333333,Trung bình,Nguy hiểm
+134,Hồ Chí Minh,dt10,Đường tỉnh,Nam Bộ,44,8,34,1.3125,0.18181818181818182,Trung bình,Nguy hiểm
+135,Cần Thơ,ql91,Quốc lộ,Nam Bộ,34,30,12,1.3125,0.8235294117647058,Trung bình,Nguy hiểm
+136,Nghệ An,ql48,Quốc lộ,Duyên hải miền Trung,30,20,22,1.3125,0.5666666666666667,Trung bình,Nguy hiểm
+137,Tuyên Quang,ql37,Quốc lộ,Bắc,35,15,27,1.3125,0.42857142857142855,Trung bình,Nguy hiểm
+138,Điện Biên,ql279,Quốc lộ,Bắc,35,19,22,1.28125,0.4857142857142857,Trung bình,Nguy hiểm
+139,Trà Vinh,ql53,Quốc lộ,Nam Bộ,28,29,11,1.25,0.9285714285714286,Trung bình,Nguy hiểm
+140,Tiền Giang,ql30,Quốc lộ,Nam Bộ,30,16,24,1.25,0.5,Trung bình,Nguy hiểm
+141,Nghệ An,ql46,Quốc lộ,Duyên hải miền Trung,31,17,23,1.25,0.5483870967741935,Trung bình,Nguy hiểm
+142,Nam Định,ql21b,Quốc lộ,Bắc,30,13,27,1.25,0.43333333333333335,Trung bình,Nguy hiểm
+143,Bà Rịa - Vũng Tàu,vo thi sau,Đường phố / khác,Nam Bộ,30,5,35,1.25,0.16666666666666666,Trung bình,Nguy hiểm
+144,Tiền Giang,dt877b,Đường tỉnh,Nam Bộ,28,9,30,1.21875,0.2857142857142857,Trung bình,Nguy hiểm
+145,Bắc Kạn,ql3b,Quốc lộ,Bắc,18,9,30,1.21875,0.5,Trung bình,Nguy hiểm
+146,Bình Phước,dt741,Đường tỉnh,Nam Bộ,39,27,12,1.21875,0.6923076923076923,Trung bình,Nguy hiểm
+147,Hồ Chí Minh,nguyen van tao,Đường phố / khác,Nam Bộ,37,8,31,1.21875,0.21621621621621623,Trung bình,Nguy hiểm
+148,Đắk Lắk,ql27,Quốc lộ,Tây Nguyên,27,18,21,1.21875,0.6296296296296297,Trung bình,Nguy hiểm
+149,An Giang,ql91,Quốc lộ,Nam Bộ,34,35,3,1.1875,1.0,Trung bình,Trung bình
+150,Long An,ql1a,Quốc lộ,Nam Bộ,33,22,16,1.1875,0.6666666666666666,Trung bình,Trung bình
+151,Long An,ql62,Quốc lộ,Nam Bộ,26,17,21,1.1875,0.5384615384615384,Trung bình,Trung bình
+152,Nam Định,ql10,Quốc lộ,Bắc,33,14,24,1.1875,0.3939393939393939,Trung bình,Trung bình
+153,Hòa Bình,ql12b,Quốc lộ,Bắc,23,22,15,1.15625,0.8260869565217391,Trung bình,Trung bình
+154,Hồ Chí Minh,truong sa,Đường phố / khác,Nam Bộ,30,3,34,1.15625,0.1,Trung bình,Trung bình
+155,Lai Châu,ql32,Quốc lộ,Bắc,27,10,27,1.15625,0.37037037037037035,Trung bình,Trung bình
+156,Kiên Giang,ql63,Quốc lộ,Nam Bộ,29,28,9,1.15625,0.8275862068965517,Trung bình,Trung bình
+157,Hưng Yên,ql5,Quốc lộ,Bắc,28,15,22,1.15625,0.5357142857142857,Trung bình,Trung bình
+158,Hồ Chí Minh,nguyen binh,Đường phố / khác,Nam Bộ,30,11,25,1.125,0.36666666666666664,Trung bình,Trung bình
+159,Cao Bằng,ql34,Quốc lộ,Bắc,22,11,25,1.125,0.4090909090909091,Trung bình,Trung bình
+160,Hồ Chí Minh,ql13,Quốc lộ,Nam Bộ,44,12,23,1.09375,0.2727272727272727,Trung bình,Trung bình
+161,Lai Châu,ql4d,Quốc lộ,Bắc,27,12,22,1.0625,0.37037037037037035,Trung bình,Trung bình
+162,Nghệ An,duong ho chi minh,Đường Hồ Chí Minh,Duyên hải miền Trung,24,20,14,1.0625,0.8333333333333334,Trung bình,Trung bình
+163,Bình Thuận,dt720,Đường tỉnh,Duyên hải miền Trung,33,14,20,1.0625,0.42424242424242425,Trung bình,Trung bình
+164,Quảng Nam,duong ho chi minh,Đường Hồ Chí Minh,Duyên hải miền Trung,20,13,21,1.0625,0.6,Trung bình,Trung bình
+165,Quảng Ngãi,ql24,Quốc lộ,Duyên hải miền Trung,21,15,18,1.03125,0.6666666666666666,Trung bình,Trung bình
+166,Phú Yên,ql25,Quốc lộ,Duyên hải miền Trung,25,18,15,1.03125,0.64,Trung bình,Trung bình
+167,Lào Cai,ql70,Quốc lộ,Bắc,23,13,20,1.03125,0.5217391304347826,Trung bình,Trung bình
+168,Hà Nội,419,Đường phố / khác,Bắc,22,13,20,1.03125,0.5,Trung bình,Trung bình
+169,Yên Bái,ql70,Quốc lộ,Bắc,22,6,27,1.03125,0.2727272727272727,Trung bình,Trung bình
+170,Bình Dương,le hong phong,Đường phố / khác,Nam Bộ,22,3,30,1.03125,0.13636363636363635,Trung bình,Trung bình
+171,Bà Rịa - Vũng Tàu,dt328,Đường tỉnh,Nam Bộ,22,16,16,1.0,0.7272727272727273,Trung bình,Trung bình
+172,Thái Nguyên,ql1b,Quốc lộ,Bắc,22,9,23,1.0,0.36363636363636365,Trung bình,Trung bình
+173,Bà Rịa - Vũng Tàu,vo nguyen giap,Đường phố / khác,Nam Bộ,38,9,23,1.0,0.23684210526315788,Trung bình,Trung bình
+174,Hồ Chí Minh,tran dai nghia,Đường phố / khác,Nam Bộ,31,9,23,1.0,0.2903225806451613,Trung bình,Trung bình
+175,Hồ Chí Minh,hoang sa,Đường phố / khác,Nam Bộ,30,4,27,0.96875,0.13333333333333333,Trung bình,Trung bình
+176,Bình Dương,dt747b,Đường tỉnh,Nam Bộ,27,12,19,0.96875,0.4444444444444444,Trung bình,Trung bình
+177,Nam Định,ql21a,Quốc lộ,Bắc,25,11,20,0.96875,0.44,Trung bình,Trung bình
+178,Gia Lai,dt664,Đường tỉnh,Tây Nguyên,17,14,17,0.96875,0.7647058823529411,Trung bình,Trung bình
+179,Ninh Bình,ql10,Quốc lộ,Bắc,27,10,21,0.96875,0.2962962962962963,Trung bình,Trung bình
+180,Bắc Ninh,ql18,Quốc lộ,Bắc,26,20,11,0.96875,0.6923076923076923,Trung bình,Trung bình
+181,Hồ Chí Minh,xo viet nghe tinh,Đường phố / khác,Nam Bộ,31,6,24,0.9375,0.1935483870967742,Ít nguy hiểm,Trung bình
+182,Hồ Chí Minh,rung sac,Đường phố / khác,Nam Bộ,20,16,14,0.9375,0.75,Ít nguy hiểm,Trung bình
+183,Bạc Liêu,ql1a,Quốc lộ,Nam Bộ,21,14,15,0.90625,0.6666666666666666,Ít nguy hiểm,Trung bình
+184,Hưng Yên,ql39,Quốc lộ,Bắc,20,12,17,0.90625,0.55,Ít nguy hiểm,Trung bình
+185,Khánh Hòa,ql27c,Quốc lộ,Duyên hải miền Trung,14,17,12,0.90625,1.0,Ít nguy hiểm,Trung bình
+186,Hồ Chí Minh,an phu tay hung long,Đường phố / khác,Nam Bộ,28,7,22,0.90625,0.25,Ít nguy hiểm,Trung bình
+187,Hồ Chí Minh,quach dieu,Đường phố / khác,Nam Bộ,20,8,21,0.90625,0.35,Ít nguy hiểm,Trung bình
+188,Bà Rịa - Vũng Tàu,3 2,Đường phố / khác,Nam Bộ,34,10,19,0.90625,0.29411764705882354,Ít nguy hiểm,Trung bình
+189,Hồ Chí Minh,vinh loc,Đường phố / khác,Nam Bộ,28,4,25,0.90625,0.14285714285714285,Ít nguy hiểm,Trung bình
+190,Nam Định,ql37b,Quốc lộ,Bắc,22,9,20,0.90625,0.36363636363636365,Ít nguy hiểm,Trung bình
+191,Hà Nội,414,Đường phố / khác,Bắc,19,5,23,0.875,0.2631578947368421,Ít nguy hiểm,Trung bình
+192,Quảng Trị,duong ho chi minh,Đường Hồ Chí Minh,Duyên hải miền Trung,20,12,16,0.875,0.6,Ít nguy hiểm,Trung bình
+193,Bắc Giang,dt295b,Đường tỉnh,Bắc,19,9,19,0.875,0.47368421052631576,Ít nguy hiểm,Trung bình
+194,Hà Nam,ql38,Quốc lộ,Bắc,20,18,10,0.875,0.8,Ít nguy hiểm,Trung bình
+195,Quảng Ngãi,ql24c,Quốc lộ,Duyên hải miền Trung,17,6,22,0.875,0.35294117647058826,Ít nguy hiểm,Trung bình
+196,Hồ Chí Minh,nguyen huu tho,Đường phố / khác,Nam Bộ,39,8,19,0.84375,0.20512820512820512,Ít nguy hiểm,Trung bình
+197,Bà Rịa - Vũng Tàu,ven bien,Đường phố / khác,Nam Bộ,18,11,16,0.84375,0.6111111111111112,Ít nguy hiểm,Trung bình
+198,Bà Rịa - Vũng Tàu,tran phu,Đường phố / khác,Nam Bộ,22,10,17,0.84375,0.4090909090909091,Ít nguy hiểm,Trung bình
+199,Yên Bái,cao toc noi bai lao cai,Cao tốc,Bắc,19,3,24,0.84375,0.15789473684210525,Ít nguy hiểm,Trung bình
+200,Hồ Chí Minh,phan van hon,Đường phố / khác,Nam Bộ,18,3,24,0.84375,0.16666666666666666,Ít nguy hiểm,Trung bình
+201,Thừa Thiên Huế,ql49,Quốc lộ,Duyên hải miền Trung,20,12,15,0.84375,0.6,Ít nguy hiểm,Trung bình
+202,Hà Tĩnh,ql8a,Quốc lộ,Duyên hải miền Trung,23,16,11,0.84375,0.6956521739130435,Ít nguy hiểm,Trung bình
+203,Bình Dương,dt743c,Đường tỉnh,Nam Bộ,21,7,19,0.8125,0.2857142857142857,Ít nguy hiểm,Trung bình
+204,Hà Nam,ql21b,Quốc lộ,Bắc,23,12,14,0.8125,0.5217391304347826,Ít nguy hiểm,Trung bình
+205,Phú Thọ,ql2,Quốc lộ,Bắc,19,17,9,0.8125,0.7368421052631579,Ít nguy hiểm,Trung bình
+206,Bình Định,ql1d,Quốc lộ,Duyên hải miền Trung,23,10,16,0.8125,0.391304347826087,Ít nguy hiểm,Trung bình
+207,Hà Nội,dt414,Đường tỉnh,Bắc,20,17,9,0.8125,0.7,Ít nguy hiểm,Trung bình
+208,Đồng Tháp,ql54,Quốc lộ,Nam Bộ,16,18,7,0.78125,0.9375,Ít nguy hiểm,Trung bình
+209,Bình Dương,22 thang 12,Đường phố / khác,Nam Bộ,23,6,19,0.78125,0.2608695652173913,Ít nguy hiểm,Trung bình
+210,Hồ Chí Minh,dang thuc vinh,Đường phố / khác,Nam Bộ,18,5,20,0.78125,0.2777777777777778,Ít nguy hiểm,Trung bình
+211,Bình Dương,dt750,Đường tỉnh,Nam Bộ,17,10,15,0.78125,0.5294117647058824,Ít nguy hiểm,Trung bình
+212,Thanh Hóa,ql10,Quốc lộ,Duyên hải miền Trung,18,7,18,0.78125,0.3888888888888889,Ít nguy hiểm,Trung bình
+213,Kon Tum,ql24,Quốc lộ,Tây Nguyên,16,18,7,0.78125,1.0,Ít nguy hiểm,Trung bình
+214,Lâm Đồng,ql27,Quốc lộ,Tây Nguyên,19,13,12,0.78125,0.631578947368421,Ít nguy hiểm,Trung bình
+215,Hải Dương,dt390,Đường tỉnh,Bắc,17,11,13,0.75,0.6470588235294118,Ít nguy hiểm,Trung bình
+216,Thái Nguyên,ql3c,Quốc lộ,Bắc,13,9,15,0.75,0.6153846153846154,Ít nguy hiểm,Trung bình
+217,Cao Bằng,ql4a,Quốc lộ,Bắc,14,5,19,0.75,0.35714285714285715,Ít nguy hiểm,Trung bình
+218,Tiền Giang,dt868,Đường tỉnh,Nam Bộ,19,17,7,0.75,0.8947368421052632,Ít nguy hiểm,Trung bình
+219,Cần Thơ,ql80,Quốc lộ,Nam Bộ,21,15,9,0.75,0.7142857142857143,Ít nguy hiểm,Trung bình
+220,Hà Nội,ql21a,Quốc lộ,Bắc,16,6,17,0.71875,0.375,Ít nguy hiểm,Trung bình
+221,Bình Dương,dh411,Đường huyện,Nam Bộ,17,10,13,0.71875,0.5294117647058824,Ít nguy hiểm,Trung bình
+222,Phú Yên,ql19c,Quốc lộ,Duyên hải miền Trung,15,10,13,0.71875,0.6,Ít nguy hiểm,Trung bình
+223,Quảng Nam,dt609,Đường tỉnh,Duyên hải miền Trung,18,12,11,0.71875,0.6666666666666666,Ít nguy hiểm,Trung bình
+224,Bà Rịa - Vũng Tàu,binh gia,Đường phố / khác,Nam Bộ,18,8,15,0.71875,0.3888888888888889,Ít nguy hiểm,Trung bình
+225,Đồng Nai,vo nguyen giap,Đường phố / khác,Nam Bộ,20,10,13,0.71875,0.5,Ít nguy hiểm,Trung bình
+226,Bình Dương,nguyen thi minh khai,Đường phố / khác,Nam Bộ,22,7,16,0.71875,0.3181818181818182,Ít nguy hiểm,Trung bình
+227,Tiền Giang,dt869,Đường tỉnh,Nam Bộ,18,10,13,0.71875,0.5555555555555556,Ít nguy hiểm,Trung bình
+228,Tây Ninh,dt784,Đường tỉnh,Nam Bộ,17,7,16,0.71875,0.35294117647058826,Ít nguy hiểm,Trung bình
+229,Tiền Giang,dt867,Đường tỉnh,Nam Bộ,17,11,12,0.71875,0.6470588235294118,Ít nguy hiểm,Trung bình
+230,Yên Bái,dt163,Đường tỉnh,Bắc,16,4,19,0.71875,0.25,Ít nguy hiểm,Trung bình
+231,Bà Rịa - Vũng Tàu,da bac bong trang,Đường phố / khác,Nam Bộ,15,13,9,0.6875,0.8,Ít nguy hiểm,Trung bình
+232,Bình Dương,nguyen chi thanh,Đường phố / khác,Nam Bộ,13,1,21,0.6875,0.07692307692307693,Ít nguy hiểm,Trung bình
+233,Bến Tre,dt885,Đường tỉnh,Nam Bộ,22,21,1,0.6875,0.9545454545454546,Ít nguy hiểm,Trung bình
+234,Quảng Ngãi,dt623b,Đường tỉnh,Duyên hải miền Trung,12,4,18,0.6875,0.25,Ít nguy hiểm,Trung bình
+235,Hồ Chí Minh,ql1k,Quốc lộ,Nam Bộ,18,6,16,0.6875,0.3333333333333333,Ít nguy hiểm,Trung bình
+236,Long An,quoc lo n2,Đường phố / khác,Nam Bộ,16,14,8,0.6875,0.8125,Ít nguy hiểm,Trung bình
+237,Hồ Chí Minh,nguyen cuu phu,Đường phố / khác,Nam Bộ,21,4,18,0.6875,0.19047619047619047,Ít nguy hiểm,Trung bình
+238,Gia Lai,ql14,Quốc lộ,Tây Nguyên,19,11,11,0.6875,0.5789473684210527,Ít nguy hiểm,Trung bình
+239,Hồ Chí Minh,an ha,Đường phố / khác,Nam Bộ,18,4,17,0.65625,0.16666666666666666,Ít nguy hiểm,Trung bình
+240,Bà Rịa - Vũng Tàu,dt329,Đường tỉnh,Nam Bộ,14,13,8,0.65625,0.8571428571428571,Ít nguy hiểm,Trung bình
+241,Hồ Chí Minh,dt2,Đường tỉnh,Nam Bộ,19,5,16,0.65625,0.2631578947368421,Ít nguy hiểm,Trung bình
+242,Tiền Giang,ql60,Quốc lộ,Nam Bộ,16,11,10,0.65625,0.625,Ít nguy hiểm,Trung bình
+243,Tây Ninh,dt785,Đường tỉnh,Nam Bộ,19,3,18,0.65625,0.15789473684210525,Ít nguy hiểm,Trung bình
+244,Hậu Giang,ql1a,Quốc lộ,Nam Bộ,20,14,7,0.65625,0.7,Ít nguy hiểm,Trung bình
+245,Gia Lai,dt669,Đường tỉnh,Tây Nguyên,14,8,13,0.65625,0.5714285714285714,Ít nguy hiểm,Trung bình
+246,Gia Lai,ql19b,Quốc lộ,Tây Nguyên,12,9,12,0.65625,0.75,Ít nguy hiểm,Trung bình
+247,Ninh Thuận,dt702,Đường tỉnh,Duyên hải miền Trung,15,8,13,0.65625,0.5333333333333333,Ít nguy hiểm,Trung bình
+248,Đồng Nai,dt768,Đường tỉnh,Nam Bộ,15,14,7,0.65625,0.7333333333333333,Ít nguy hiểm,Trung bình
+249,Hồ Chí Minh,song hanh quoc lo 22,Đường phố / khác,Nam Bộ,15,2,18,0.625,0.13333333333333333,Ít nguy hiểm,Trung bình
+250,Lâm Đồng,dt725,Đường tỉnh,Tây Nguyên,13,12,8,0.625,0.7692307692307693,Ít nguy hiểm,Trung bình
+251,Hồ Chí Minh,nguyen xi,Đường phố / khác,Nam Bộ,19,2,18,0.625,0.10526315789473684,Ít nguy hiểm,Trung bình
+252,Lạng Sơn,ql4b,Quốc lộ,Bắc,15,15,5,0.625,1.0,Ít nguy hiểm,Trung bình
+253,Đồng Nai,hung vuong,Đường phố / khác,Nam Bộ,12,11,9,0.625,0.75,Ít nguy hiểm,Trung bình
+254,Hồ Chí Minh,nguyen huu tri,Đường phố / khác,Nam Bộ,20,5,15,0.625,0.25,Ít nguy hiểm,Trung bình
+255,Thừa Thiên Huế,duong ho chi minh,Đường Hồ Chí Minh,Duyên hải miền Trung,14,8,12,0.625,0.5714285714285714,Ít nguy hiểm,Trung bình
+256,Thừa Thiên Huế,dt18,Đường tỉnh,Duyên hải miền Trung,15,9,11,0.625,0.5333333333333333,Ít nguy hiểm,Trung bình
+257,Hải Dương,dt392,Đường tỉnh,Bắc,13,9,11,0.625,0.6153846153846154,Ít nguy hiểm,Trung bình
+258,Hải Dương,dt391,Đường tỉnh,Bắc,15,15,5,0.625,0.9333333333333333,Ít nguy hiểm,Trung bình
+259,Bắc Giang,dt296,Đường tỉnh,Bắc,14,11,9,0.625,0.7857142857142857,Ít nguy hiểm,Trung bình
+260,Phú Thọ,ql70b,Quốc lộ,Bắc,11,13,7,0.625,0.8181818181818182,Ít nguy hiểm,Trung bình
+261,Nghệ An,ql46b,Quốc lộ,Duyên hải miền Trung,13,13,7,0.625,0.8461538461538461,Ít nguy hiểm,Trung bình
+262,Bình Dương,thu khoa huan,Đường phố / khác,Nam Bộ,15,0,20,0.625,0.0,Ít nguy hiểm,Trung bình
+263,Long An,dt830,Đường tỉnh,Nam Bộ,15,12,7,0.59375,0.7333333333333333,Ít nguy hiểm,Trung bình
+264,Tây Ninh,dt786,Đường tỉnh,Nam Bộ,13,7,12,0.59375,0.5384615384615384,Ít nguy hiểm,Trung bình
+265,Vĩnh Phúc,ql2,Quốc lộ,Bắc,12,12,7,0.59375,0.9166666666666666,Ít nguy hiểm,Trung bình
+266,Bình Dương,dai lo binh duong,Đường phố / khác,Nam Bộ,25,2,17,0.59375,0.08,Ít nguy hiểm,Trung bình
+267,Điện Biên,ql4h,Quốc lộ,Bắc,13,3,16,0.59375,0.23076923076923078,Ít nguy hiểm,Trung bình
+268,Hồ Chí Minh,doan nguyen tuan,Đường phố / khác,Nam Bộ,15,3,16,0.59375,0.2,Ít nguy hiểm,Trung bình
+269,Thừa Thiên Huế,dt4,Đường tỉnh,Duyên hải miền Trung,16,10,9,0.59375,0.625,Ít nguy hiểm,Trung bình
+270,Hồ Chí Minh,cong hoa,Đường phố / khác,Nam Bộ,25,6,13,0.59375,0.24,Ít nguy hiểm,Trung bình
+271,Nghệ An,ql16,Quốc lộ,Duyên hải miền Trung,12,9,10,0.59375,0.6666666666666666,Ít nguy hiểm,Trung bình
+272,Hồ Chí Minh,nguyen anh thu,Đường phố / khác,Nam Bộ,16,3,16,0.59375,0.1875,Ít nguy hiểm,Trung bình
+273,Quảng Ngãi,dt624,Đường tỉnh,Duyên hải miền Trung,11,6,13,0.59375,0.5454545454545454,Ít nguy hiểm,Trung bình
+274,Quảng Trị,ql49c,Quốc lộ,Duyên hải miền Trung,12,6,13,0.59375,0.5,Ít nguy hiểm,Trung bình
+275,Thái Bình,ql39a,Quốc lộ,Bắc,14,6,13,0.59375,0.42857142857142855,Ít nguy hiểm,Trung bình
+276,Bà Rịa - Vũng Tàu,phuoc tan hoi bai,Đường phố / khác,Nam Bộ,16,5,14,0.59375,0.3125,Ít nguy hiểm,Trung bình
+277,Tiền Giang,dt878,Đường tỉnh,Nam Bộ,19,8,11,0.59375,0.42105263157894735,Ít nguy hiểm,Trung bình
+278,Đắk Nông,ql28,Quốc lộ,Tây Nguyên,14,10,8,0.5625,0.6428571428571429,Ít nguy hiểm,Trung bình
+279,Hồ Chí Minh,truong chinh,Đường phố / khác,Nam Bộ,28,5,13,0.5625,0.17857142857142858,Ít nguy hiểm,Trung bình
+280,Hà Giang,ql2,Quốc lộ,Bắc,15,12,6,0.5625,0.8,Ít nguy hiểm,Trung bình
+281,Hồ Chí Minh,so 1,Đường phố / khác,Nam Bộ,17,1,17,0.5625,0.058823529411764705,Ít nguy hiểm,Trung bình
+282,Bình Dương,dt749a,Đường tỉnh,Nam Bộ,11,4,14,0.5625,0.36363636363636365,Ít nguy hiểm,Trung bình
+283,Quảng Nam,dt611,Đường tỉnh,Duyên hải miền Trung,13,9,9,0.5625,0.6923076923076923,Ít nguy hiểm,Trung bình
+284,Bình Thuận,dt717,Đường tỉnh,Duyên hải miền Trung,15,7,11,0.5625,0.4,Ít nguy hiểm,Trung bình
+285,Hồ Chí Minh,vo tran chi,Đường phố / khác,Nam Bộ,31,5,13,0.5625,0.16129032258064516,Ít nguy hiểm,Trung bình
+286,Hồ Chí Minh,nguyen van qua,Đường phố / khác,Nam Bộ,12,4,14,0.5625,0.3333333333333333,Ít nguy hiểm,Trung bình
+287,Bình Phước,dt759,Đường tỉnh,Nam Bộ,12,9,9,0.5625,0.75,Ít nguy hiểm,Trung bình
+288,Hồ Chí Minh,le van khuong,Đường phố / khác,Nam Bộ,14,6,12,0.5625,0.42857142857142855,Ít nguy hiểm,Trung bình
+289,Tây Ninh,dt782,Đường tỉnh,Nam Bộ,15,11,7,0.5625,0.6,Ít nguy hiểm,Trung bình
+290,Hà Nội,ql2,Quốc lộ,Bắc,15,11,7,0.5625,0.7333333333333333,Ít nguy hiểm,Trung bình
+291,Hà Nội,phap van cau gie,Đường phố / khác,Bắc,27,6,12,0.5625,0.18518518518518517,Ít nguy hiểm,Trung bình
+292,Bắc Ninh,ql1a,Quốc lộ,Bắc,18,16,2,0.5625,0.8333333333333334,Ít nguy hiểm,Trung bình
+293,Gia Lai,dt667,Đường tỉnh,Tây Nguyên,10,7,10,0.53125,0.7,Ít nguy hiểm,Ít nguy hiểm
+294,Phú Thọ,ql32c,Quốc lộ,Bắc,13,12,5,0.53125,0.8461538461538461,Ít nguy hiểm,Ít nguy hiểm
+295,Hà Tĩnh,duong ho chi minh,Đường Hồ Chí Minh,Duyên hải miền Trung,12,8,9,0.53125,0.5833333333333334,Ít nguy hiểm,Ít nguy hiểm
+296,Nghệ An,ql48c,Quốc lộ,Duyên hải miền Trung,11,8,9,0.53125,0.6363636363636364,Ít nguy hiểm,Ít nguy hiểm
+297,Bến Tre,dt882,Đường tỉnh,Nam Bộ,13,9,8,0.53125,0.6923076923076923,Ít nguy hiểm,Ít nguy hiểm
+298,Hồ Chí Minh,so 7,Đường phố / khác,Nam Bộ,12,3,14,0.53125,0.25,Ít nguy hiểm,Ít nguy hiểm
+299,Hà Nội,dai lo thang long,Đường phố / khác,Bắc,15,10,7,0.53125,0.6666666666666666,Ít nguy hiểm,Ít nguy hiểm
+300,Hồ Chí Minh,phan van tri,Đường phố / khác,Nam Bộ,25,5,12,0.53125,0.2,Ít nguy hiểm,Ít nguy hiểm
+301,Tiền Giang,dt876,Đường tỉnh,Nam Bộ,15,5,12,0.53125,0.3333333333333333,Ít nguy hiểm,Ít nguy hiểm
+302,Bình Dương,nguyen tri phuong,Đường phố / khác,Nam Bộ,10,2,15,0.53125,0.1,Ít nguy hiểm,Ít nguy hiểm
+303,Bắc Giang,dt289,Đường tỉnh,Bắc,12,3,14,0.53125,0.25,Ít nguy hiểm,Ít nguy hiểm
+304,Bắc Giang,ql279,Quốc lộ,Bắc,14,9,8,0.53125,0.5714285714285714,Ít nguy hiểm,Ít nguy hiểm
+305,Thanh Hóa,dt506,Đường tỉnh,Duyên hải miền Trung,12,8,9,0.53125,0.5833333333333334,Ít nguy hiểm,Ít nguy hiểm
+306,Sóc Trăng,quang lo phung hiep,Đường phố / khác,Nam Bộ,12,9,8,0.53125,0.75,Ít nguy hiểm,Ít nguy hiểm
+307,Tiền Giang,dt866,Đường tỉnh,Nam Bộ,15,11,6,0.53125,0.7333333333333333,Ít nguy hiểm,Ít nguy hiểm
+308,Hồ Chí Minh,bach dang,Đường phố / khác,Nam Bộ,27,0,17,0.53125,0.0,Ít nguy hiểm,Ít nguy hiểm
+309,Bình Dương,cach mang thang tam,Đường phố / khác,Nam Bộ,16,2,15,0.53125,0.125,Ít nguy hiểm,Ít nguy hiểm
+310,Bình Định,dt638,Đường tỉnh,Duyên hải miền Trung,13,8,8,0.5,0.6153846153846154,Ít nguy hiểm,Ít nguy hiểm
+311,Cần Thơ,ql1a,Quốc lộ,Nam Bộ,15,14,2,0.5,0.8666666666666667,Ít nguy hiểm,Ít nguy hiểm
+312,Hà Nam,ql21a,Quốc lộ,Bắc,16,9,7,0.5,0.5625,Ít nguy hiểm,Ít nguy hiểm
+313,Hải Dương,ql38b,Quốc lộ,Bắc,16,13,3,0.5,0.75,Ít nguy hiểm,Ít nguy hiểm
+314,Hải Dương,ql18,Quốc lộ,Bắc,12,11,5,0.5,0.8333333333333334,Ít nguy hiểm,Ít nguy hiểm
+315,Thừa Thiên Huế,dt28,Đường tỉnh,Duyên hải miền Trung,10,5,11,0.5,0.5,Ít nguy hiểm,Ít nguy hiểm
+316,Bình Dương,nguyen du,Đường phố / khác,Nam Bộ,13,3,13,0.5,0.23076923076923078,Ít nguy hiểm,Ít nguy hiểm
+317,Hồ Chí Minh,nguyen trai,Đường phố / khác,Nam Bộ,13,1,15,0.5,0.07692307692307693,Ít nguy hiểm,Ít nguy hiểm
+318,Đồng Nai,ly thai to,Đường phố / khác,Nam Bộ,13,6,10,0.5,0.46153846153846156,Ít nguy hiểm,Ít nguy hiểm
+319,Hồ Chí Minh,le van luong,Đường phố / khác,Nam Bộ,13,4,12,0.5,0.3076923076923077,Ít nguy hiểm,Ít nguy hiểm
+320,Thái Bình,dt458,Đường tỉnh,Bắc,11,5,11,0.5,0.45454545454545453,Ít nguy hiểm,Ít nguy hiểm
+321,Quảng Ninh,ql18c,Quốc lộ,Bắc,12,9,7,0.5,0.6666666666666666,Ít nguy hiểm,Ít nguy hiểm
+322,Cao Bằng,dt206,Đường tỉnh,Bắc,11,6,10,0.5,0.45454545454545453,Ít nguy hiểm,Ít nguy hiểm
+323,Bắc Ninh,dt295b,Đường tỉnh,Bắc,15,11,5,0.5,0.6666666666666666,Ít nguy hiểm,Ít nguy hiểm
+324,Ninh Bình,477,Đường phố / khác,Bắc,14,3,13,0.5,0.21428571428571427,Ít nguy hiểm,Ít nguy hiểm
+325,Phú Yên,nguyen tat thanh,Đường phố / khác,Duyên hải miền Trung,16,3,13,0.5,0.1875,Ít nguy hiểm,Ít nguy hiểm
+326,Hồ Chí Minh,dt7,Đường tỉnh,Nam Bộ,13,2,14,0.5,0.15384615384615385,Ít nguy hiểm,Ít nguy hiểm
+327,Bắc Ninh,dt277,Đường tỉnh,Bắc,17,8,8,0.5,0.47058823529411764,Ít nguy hiểm,Ít nguy hiểm
+328,Bà Rịa - Vũng Tàu,ha long,Đường phố / khác,Nam Bộ,12,3,13,0.5,0.25,Ít nguy hiểm,Ít nguy hiểm
+329,Thừa Thiên Huế,le duan,Đường phố / khác,Duyên hải miền Trung,16,1,15,0.5,0.0625,Ít nguy hiểm,Ít nguy hiểm
+330,Long An,n2,Đường phố / khác,Nam Bộ,12,10,5,0.46875,0.8333333333333334,Ít nguy hiểm,Ít nguy hiểm
+331,Đồng Nai,dong khoi,Đường phố / khác,Nam Bộ,12,7,8,0.46875,0.5,Ít nguy hiểm,Ít nguy hiểm
+332,Đà Nẵng,nguyen tat thanh,Đường phố / khác,Duyên hải miền Trung,11,11,4,0.46875,0.9090909090909091,Ít nguy hiểm,Ít nguy hiểm
+333,Cao Bằng,ql34b,Quốc lộ,Bắc,11,7,8,0.46875,0.6363636363636364,Ít nguy hiểm,Ít nguy hiểm
+334,Hồ Chí Minh,no trang long,Đường phố / khác,Nam Bộ,16,1,14,0.46875,0.0625,Ít nguy hiểm,Ít nguy hiểm
+335,Bà Rịa - Vũng Tàu,dt44a,Đường tỉnh,Nam Bộ,10,3,12,0.46875,0.3,Ít nguy hiểm,Ít nguy hiểm
+336,Bà Rịa - Vũng Tàu,huong lo 5,Đường phố / khác,Nam Bộ,10,2,13,0.46875,0.2,Ít nguy hiểm,Ít nguy hiểm
+337,Thừa Thiên Huế,tranh ql 1a,Đường phố / khác,Duyên hải miền Trung,13,5,10,0.46875,0.38461538461538464,Ít nguy hiểm,Ít nguy hiểm
+338,Bắc Giang,ha noi bac giang,Đường phố / khác,Bắc,19,7,8,0.46875,0.3684210526315789,Ít nguy hiểm,Ít nguy hiểm
+339,Bắc Ninh,ql38,Quốc lộ,Bắc,13,9,6,0.46875,0.6923076923076923,Ít nguy hiểm,Ít nguy hiểm
+340,Thừa Thiên Huế,nguyen sinh cung,Đường phố / khác,Duyên hải miền Trung,13,3,12,0.46875,0.23076923076923078,Ít nguy hiểm,Ít nguy hiểm
+341,Đồng Nai,dt767,Đường tỉnh,Nam Bộ,11,8,7,0.46875,0.7272727272727273,Ít nguy hiểm,Ít nguy hiểm
+342,Hồ Chí Minh,so 3,Đường phố / khác,Nam Bộ,13,1,14,0.46875,0.07692307692307693,Ít nguy hiểm,Ít nguy hiểm
+343,Lào Cai,ql4e,Quốc lộ,Bắc,11,4,11,0.46875,0.2727272727272727,Ít nguy hiểm,Ít nguy hiểm
+344,Cần Thơ,ql91b,Quốc lộ,Nam Bộ,13,9,6,0.46875,0.6923076923076923,Ít nguy hiểm,Ít nguy hiểm
+345,Hồ Chí Minh,kinh duong vuong,Đường phố / khác,Nam Bộ,30,4,11,0.46875,0.13333333333333333,Ít nguy hiểm,Ít nguy hiểm
+346,Hồ Chí Minh,huong lo 11,Đường phố / khác,Nam Bộ,11,6,9,0.46875,0.45454545454545453,Ít nguy hiểm,Ít nguy hiểm
+347,Hồ Chí Minh,3 2,Đường phố / khác,Nam Bộ,14,5,10,0.46875,0.35714285714285715,Ít nguy hiểm,Ít nguy hiểm
+348,Hồ Chí Minh,mai chi tho,Đường phố / khác,Nam Bộ,27,6,8,0.4375,0.18518518518518517,Ít nguy hiểm,Ít nguy hiểm
+349,An Giang,dt941,Đường tỉnh,Nam Bộ,11,10,4,0.4375,0.9090909090909091,Ít nguy hiểm,Ít nguy hiểm
+350,Hồ Chí Minh,nguyen gia tri,Đường phố / khác,Nam Bộ,12,0,14,0.4375,0.0,Ít nguy hiểm,Ít nguy hiểm
+351,Hồ Chí Minh,luy ban bich,Đường phố / khác,Nam Bộ,20,5,9,0.4375,0.25,Ít nguy hiểm,Ít nguy hiểm
+352,Thừa Thiên Huế,hung vuong,Đường phố / khác,Duyên hải miền Trung,15,1,13,0.4375,0.06666666666666667,Ít nguy hiểm,Ít nguy hiểm
+353,Hồ Chí Minh,dt43,Đường tỉnh,Nam Bộ,12,4,10,0.4375,0.3333333333333333,Ít nguy hiểm,Ít nguy hiểm
+354,Hồ Chí Minh,pham hung,Đường phố / khác,Nam Bộ,17,11,3,0.4375,0.6470588235294118,Ít nguy hiểm,Ít nguy hiểm
+355,Hà Nội,dt428,Đường tỉnh,Bắc,10,1,13,0.4375,0.1,Ít nguy hiểm,Ít nguy hiểm
+356,Hồ Chí Minh,tphcm long thanh dau giay,Đường phố / khác,Nam Bộ,44,3,11,0.4375,0.06818181818181818,Ít nguy hiểm,Ít nguy hiểm
+357,Hồ Chí Minh,nguyen huu canh,Đường phố / khác,Nam Bộ,22,2,12,0.4375,0.09090909090909091,Ít nguy hiểm,Ít nguy hiểm
+358,Đồng Nai,bui van hoa,Đường phố / khác,Nam Bộ,10,7,6,0.40625,0.7,Ít nguy hiểm,Ít nguy hiểm
+359,Đắk Lắk,ql29,Quốc lộ,Tây Nguyên,10,5,8,0.40625,0.5,Ít nguy hiểm,Ít nguy hiểm
+360,Bà Rịa - Vũng Tàu,le loi,Đường phố / khác,Nam Bộ,10,1,12,0.40625,0.1,Ít nguy hiểm,Ít nguy hiểm
+361,Hồ Chí Minh,ha huy giap,Đường phố / khác,Nam Bộ,12,5,8,0.40625,0.4166666666666667,Ít nguy hiểm,Ít nguy hiểm
+362,Hồ Chí Minh,hong bang,Đường phố / khác,Nam Bộ,11,5,8,0.40625,0.45454545454545453,Ít nguy hiểm,Ít nguy hiểm
+363,Thừa Thiên Huế,tran hung dao,Đường phố / khác,Duyên hải miền Trung,10,0,13,0.40625,0.0,Ít nguy hiểm,Ít nguy hiểm
+364,Tiền Giang,dt875,Đường tỉnh,Nam Bộ,11,3,10,0.40625,0.2727272727272727,Ít nguy hiểm,Ít nguy hiểm
+365,Bình Dương,dt742,Đường tỉnh,Nam Bộ,20,4,9,0.40625,0.2,Ít nguy hiểm,Ít nguy hiểm
+366,Khánh Hòa,ql26,Quốc lộ,Duyên hải miền Trung,10,10,3,0.40625,1.0,Ít nguy hiểm,Ít nguy hiểm
+367,Hà Nội,dt427,Đường tỉnh,Bắc,11,6,7,0.40625,0.45454545454545453,Ít nguy hiểm,Ít nguy hiểm
+368,Hồ Chí Minh,quang trung,Đường phố / khác,Nam Bộ,23,4,9,0.40625,0.17391304347826086,Ít nguy hiểm,Ít nguy hiểm
+369,Đồng Nai,nguyen ai quoc,Đường phố / khác,Nam Bộ,12,7,6,0.40625,0.5833333333333334,Ít nguy hiểm,Ít nguy hiểm
+370,Hồ Chí Minh,vo chi cong,Đường phố / khác,Nam Bộ,56,7,6,0.40625,0.125,Ít nguy hiểm,Ít nguy hiểm
+371,Hồ Chí Minh,le quang dinh,Đường phố / khác,Nam Bộ,14,1,11,0.375,0.07142857142857142,Ít nguy hiểm,Ít nguy hiểm
+372,Bắc Ninh,dt287,Đường tỉnh,Bắc,11,9,3,0.375,0.7272727272727273,Ít nguy hiểm,Ít nguy hiểm
+373,Long An,dt819,Đường tỉnh,Nam Bộ,10,3,9,0.375,0.3,Ít nguy hiểm,Ít nguy hiểm
+374,Tây Ninh,ql22b,Quốc lộ,Nam Bộ,10,6,6,0.375,0.5,Ít nguy hiểm,Ít nguy hiểm
+375,Hồ Chí Minh,so 6,Đường phố / khác,Nam Bộ,11,5,7,0.375,0.36363636363636365,Ít nguy hiểm,Ít nguy hiểm
+376,Hồ Chí Minh,so 4,Đường phố / khác,Nam Bộ,10,3,9,0.375,0.3,Ít nguy hiểm,Ít nguy hiểm
+377,Hồ Chí Minh,thoi hoa,Đường phố / khác,Nam Bộ,10,5,7,0.375,0.4,Ít nguy hiểm,Ít nguy hiểm
+378,Hồ Chí Minh,nguyen van cu,Đường phố / khác,Nam Bộ,11,3,9,0.375,0.2727272727272727,Ít nguy hiểm,Ít nguy hiểm
+379,Hồ Chí Minh,tran hung dao,Đường phố / khác,Nam Bộ,15,1,11,0.375,0.06666666666666667,Ít nguy hiểm,Ít nguy hiểm
+380,Hồ Chí Minh,ung van khiem,Đường phố / khác,Nam Bộ,12,0,12,0.375,0.0,Ít nguy hiểm,Ít nguy hiểm
+381,Bà Rịa - Vũng Tàu,vo van kiet,Đường phố / khác,Nam Bộ,12,7,5,0.375,0.5833333333333334,Ít nguy hiểm,Ít nguy hiểm
+382,Đồng Tháp,qln2b,Quốc lộ,Nam Bộ,10,10,2,0.375,0.9,Ít nguy hiểm,Ít nguy hiểm
+383,Hồ Chí Minh,chu van an,Đường phố / khác,Nam Bộ,11,0,12,0.375,0.0,Ít nguy hiểm,Ít nguy hiểm
+384,Thái Nguyên,cach mang thang 8,Đường phố / khác,Bắc,13,6,6,0.375,0.46153846153846156,Ít nguy hiểm,Ít nguy hiểm
+385,Quảng Nam,ql14b,Quốc lộ,Duyên hải miền Trung,11,10,2,0.375,0.8181818181818182,Ít nguy hiểm,Ít nguy hiểm
+386,Phú Yên,hung vuong,Đường phố / khác,Duyên hải miền Trung,12,6,6,0.375,0.4166666666666667,Ít nguy hiểm,Ít nguy hiểm
+387,Hà Nội,vo nguyen giap,Đường phố / khác,Bắc,15,5,7,0.375,0.3333333333333333,Ít nguy hiểm,Ít nguy hiểm
+388,Bến Tre,dh01,Đường huyện,Nam Bộ,11,10,2,0.375,0.8181818181818182,Ít nguy hiểm,Ít nguy hiểm
+389,Ninh Bình,ql21b,Quốc lộ,Bắc,10,2,10,0.375,0.2,Ít nguy hiểm,Ít nguy hiểm
+390,Tiền Giang,dh13,Đường huyện,Nam Bộ,10,5,7,0.375,0.5,Ít nguy hiểm,Ít nguy hiểm
+391,Hồ Chí Minh,binh long,Đường phố / khác,Nam Bộ,10,3,8,0.34375,0.3,Ít nguy hiểm,Ít nguy hiểm
+392,Hồ Chí Minh,an duong vuong,Đường phố / khác,Nam Bộ,11,5,6,0.34375,0.45454545454545453,Ít nguy hiểm,Ít nguy hiểm
+393,Hồ Chí Minh,nguyen duy trinh,Đường phố / khác,Nam Bộ,10,7,4,0.34375,0.7,Ít nguy hiểm,Ít nguy hiểm
+394,Phú Yên,ql1d,Quốc lộ,Duyên hải miền Trung,10,8,3,0.34375,0.8,Ít nguy hiểm,Ít nguy hiểm
+395,Thái Bình,ql37b,Quốc lộ,Bắc,10,7,4,0.34375,0.7,Ít nguy hiểm,Ít nguy hiểm
+396,Hồ Chí Minh,ma lo,Đường phố / khác,Nam Bộ,12,1,10,0.34375,0.08333333333333333,Ít nguy hiểm,Ít nguy hiểm
+397,Hồ Chí Minh,le trong tan,Đường phố / khác,Nam Bộ,12,2,9,0.34375,0.16666666666666666,Ít nguy hiểm,Ít nguy hiểm
+398,Hồ Chí Minh,song hanh xa lo ha noi,Đường phố / khác,Nam Bộ,10,5,6,0.34375,0.5,Ít nguy hiểm,Ít nguy hiểm
+399,Hồ Chí Minh,phan dang luu,Đường phố / khác,Nam Bộ,14,4,7,0.34375,0.2857142857142857,Ít nguy hiểm,Ít nguy hiểm
+400,Long An,dt825,Đường tỉnh,Nam Bộ,10,8,3,0.34375,0.8,Ít nguy hiểm,Ít nguy hiểm
+401,Thừa Thiên Huế,dinh tien hoang,Đường phố / khác,Duyên hải miền Trung,10,1,10,0.34375,0.1,Ít nguy hiểm,Ít nguy hiểm
+402,Bình Định,ql19b,Quốc lộ,Duyên hải miền Trung,10,9,2,0.34375,0.9,Ít nguy hiểm,Ít nguy hiểm
+403,Hồ Chí Minh,cn1,Đường phố / khác,Nam Bộ,10,6,5,0.34375,0.6,Ít nguy hiểm,Ít nguy hiểm
+404,Bình Thuận,dt719,Đường tỉnh,Duyên hải miền Trung,10,6,5,0.34375,0.6,Ít nguy hiểm,Ít nguy hiểm
+405,Thừa Thiên Huế,bui thi xuan,Đường phố / khác,Duyên hải miền Trung,11,0,11,0.34375,0.0,Ít nguy hiểm,Ít nguy hiểm
+406,Hồ Chí Minh,dinh bo linh,Đường phố / khác,Nam Bộ,16,0,11,0.34375,0.0,Ít nguy hiểm,Ít nguy hiểm
+407,Bến Tre,dh92,Đường huyện,Nam Bộ,10,8,3,0.34375,0.8,Ít nguy hiểm,Ít nguy hiểm
+408,Hồ Chí Minh,le van duyet,Đường phố / khác,Nam Bộ,15,1,10,0.34375,0.06666666666666667,Ít nguy hiểm,Ít nguy hiểm
+409,Hồ Chí Minh,nguyen tat thanh,Đường phố / khác,Nam Bộ,21,5,5,0.3125,0.23809523809523808,Ít nguy hiểm,Ít nguy hiểm
+410,Hà Nam,cau gie ninh binh,Đường phố / khác,Bắc,13,5,5,0.3125,0.38461538461538464,Ít nguy hiểm,Ít nguy hiểm
+411,Hà Nội,429,Đường phố / khác,Bắc,10,4,6,0.3125,0.4,Ít nguy hiểm,Ít nguy hiểm
+412,Nam Định,dt490c,Đường tỉnh,Bắc,11,5,5,0.3125,0.45454545454545453,Ít nguy hiểm,Ít nguy hiểm
+413,Hồ Chí Minh,ton duc thang,Đường phố / khác,Nam Bộ,17,2,8,0.3125,0.11764705882352941,Ít nguy hiểm,Ít nguy hiểm
+414,Bình Dương,dien bien phu,Đường phố / khác,Nam Bộ,12,4,6,0.3125,0.3333333333333333,Ít nguy hiểm,Ít nguy hiểm
+415,Hồ Chí Minh,hai ba trung,Đường phố / khác,Nam Bộ,14,1,9,0.3125,0.07142857142857142,Ít nguy hiểm,Ít nguy hiểm
+416,Phú Thọ,ql32,Quốc lộ,Bắc,10,8,2,0.3125,0.7,Ít nguy hiểm,Ít nguy hiểm
+417,Thừa Thiên Huế,vo van kiet,Đường phố / khác,Duyên hải miền Trung,10,2,8,0.3125,0.2,Ít nguy hiểm,Ít nguy hiểm
+418,Bình Dương,d1,Đường phố / khác,Nam Bộ,10,0,10,0.3125,0.0,Ít nguy hiểm,Ít nguy hiểm
+419,Bến Tre,nguyen thi dinh,Đường phố / khác,Nam Bộ,10,6,4,0.3125,0.6,Ít nguy hiểm,Ít nguy hiểm
+420,Thừa Thiên Huế,nguyen hue,Đường phố / khác,Duyên hải miền Trung,11,0,10,0.3125,0.0,Ít nguy hiểm,Ít nguy hiểm
+421,Hồ Chí Minh,le duc tho,Đường phố / khác,Nam Bộ,10,3,7,0.3125,0.3,Ít nguy hiểm,Ít nguy hiểm
+422,Bình Dương,nguyen van linh,Đường phố / khác,Nam Bộ,13,1,8,0.28125,0.07692307692307693,Ít nguy hiểm,Ít nguy hiểm
+423,Hà Nam,tranh ql 1a,Đường phố / khác,Bắc,10,8,1,0.28125,0.8,Ít nguy hiểm,Ít nguy hiểm
+424,Hồ Chí Minh,le van viet,Đường phố / khác,Nam Bộ,12,5,4,0.28125,0.4166666666666667,Ít nguy hiểm,Ít nguy hiểm
+425,Thái Nguyên,ha noi thai nguyen,Đường phố / khác,Bắc,14,1,8,0.28125,0.07142857142857142,Ít nguy hiểm,Ít nguy hiểm
+426,Hồ Chí Minh,hoang van thu,Đường phố / khác,Nam Bộ,12,5,4,0.28125,0.4166666666666667,Ít nguy hiểm,Ít nguy hiểm
+427,Hồ Chí Minh,huong lo 2,Đường phố / khác,Nam Bộ,11,0,9,0.28125,0.0,Ít nguy hiểm,Ít nguy hiểm
+428,Hồ Chí Minh,so 2,Đường phố / khác,Nam Bộ,10,2,7,0.28125,0.2,Ít nguy hiểm,Ít nguy hiểm
+429,Bà Rịa - Vũng Tàu,truong sa,Đường phố / khác,Nam Bộ,10,5,3,0.25,0.5,Ít nguy hiểm,Ít nguy hiểm
+430,Hồ Chí Minh,nguyen thi minh khai,Đường phố / khác,Nam Bộ,19,0,8,0.25,0.0,Ít nguy hiểm,Ít nguy hiểm
+431,Hồ Chí Minh,ly thuong kiet,Đường phố / khác,Nam Bộ,14,4,4,0.25,0.2857142857142857,Ít nguy hiểm,Ít nguy hiểm
+432,Bình Dương,huynh van luy,Đường phố / khác,Nam Bộ,16,4,4,0.25,0.25,Ít nguy hiểm,Ít nguy hiểm
+433,Hồ Chí Minh,tay thanh,Đường phố / khác,Nam Bộ,11,0,8,0.25,0.0,Ít nguy hiểm,Ít nguy hiểm
+434,Hồ Chí Minh,nguyen thi dinh,Đường phố / khác,Nam Bộ,12,1,7,0.25,0.08333333333333333,Ít nguy hiểm,Ít nguy hiểm
+435,Yên Bái,ha noi lao cai,Đường phố / khác,Bắc,10,5,3,0.25,0.5,Ít nguy hiểm,Ít nguy hiểm
+436,Hà Nội,ql1b,Quốc lộ,Bắc,10,3,5,0.25,0.2,Ít nguy hiểm,Ít nguy hiểm
+437,Hồ Chí Minh,nguyen oanh,Đường phố / khác,Nam Bộ,11,7,1,0.25,0.6363636363636364,Ít nguy hiểm,Ít nguy hiểm
+438,Hà Nội,pham van dong,Đường phố / khác,Bắc,12,1,7,0.25,0.08333333333333333,Ít nguy hiểm,Ít nguy hiểm
+439,Thừa Thiên Huế,dien bien phu,Đường phố / khác,Duyên hải miền Trung,10,0,8,0.25,0.0,Ít nguy hiểm,Ít nguy hiểm
+440,Tiền Giang,trung luong my thuan,Đường phố / khác,Nam Bộ,13,3,4,0.21875,0.15384615384615385,Ít nguy hiểm,Ít nguy hiểm
+441,Hồ Chí Minh,binh thuan cho dem,Đường phố / khác,Nam Bộ,23,3,3,0.1875,0.13043478260869565,Ít nguy hiểm,Ít nguy hiểm
+442,Bà Rịa - Vũng Tàu,nguyen an ninh,Đường phố / khác,Nam Bộ,10,1,5,0.1875,0.1,Ít nguy hiểm,Ít nguy hiểm
+443,Tiền Giang,tphcm trung luong,Đường phố / khác,Nam Bộ,22,2,4,0.1875,0.09090909090909091,Ít nguy hiểm,Ít nguy hiểm
+444,Hồ Chí Minh,hoa binh,Đường phố / khác,Nam Bộ,10,3,3,0.1875,0.3,Ít nguy hiểm,Ít nguy hiểm
+445,Hồ Chí Minh,dong van cong,Đường phố / khác,Nam Bộ,10,2,1,0.09375,0.2,Ít nguy hiểm,Ít nguy hiểm
+446,Hồ Chí Minh,tphcm trung luong,Đường phố / khác,Nam Bộ,13,0,2,0.0625,0.0,Ít nguy hiểm,Ít nguy hiểm
