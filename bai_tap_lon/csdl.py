@@ -1,75 +1,47 @@
-"""CƠ SỞ DỮ LIỆU DÙNG CHUNG — mọi script của dự án đọc / ghi bảng qua module này (thay cho file Parquet).
+"""Cơ sở dữ liệu dùng chung: mọi script của dự án đọc / ghi bảng qua module này.
 
 Dữ liệu nằm trong PostgreSQL, mỗi giai đoạn một schema:
     thu_thap   : du_lieu_tich_hop, bang_loi, bang_mo_rong, tu_dien_du_lieu
-    tien_xu_ly : tai_nan_loi_sach, tai_nan_mo_rong_sach, tu_dien_sach, train, test, train_fe, test_fe,
-                 train_fe_khong_dia_ly, test_fe_khong_dia_ly, giao_dich, ho_so_tinh
-    mo_hinh    : chia_phan_loai, chia_hoi_quy, ung_vien, huan_luyen, cum_tinh, tap_pho_bien, luat_ket_hop,
-                 danh_gia_ban_dau, luat_theo_nam, kiem_dinh_cheo,
-                 tinh_chinh, ket_qua_test, cum_tinh_cuoi, luat_cuoi,
-                 ket_qua_phan_loai, ho_so_tinh_cum, bang_so_vu_theo_o,
-                 ket_qua_hoi_quy, bang_thoi_diem_den
+    tien_xu_ly : tai_nan_loi_sach, tai_nan_mo_rong_sach, ten_duong_chuan, tuyen_nam
+    mo_hinh_tuyen : chon_k, nhan_tuyen, ho_so_cum, chuyen_nhom, nhan_theo_nam, danh_gia_mo_hinh
 Khoá chính, khoá ngoại và chỉ mục được tạo lại mỗi lần ghi (xem KHOA_CHINH, KHOA_NGOAI, CHI_MUC).
 Bảng phụ <schema>._kieu_cot lưu kiểu pandas của từng cột để doc() trả về đúng kiểu như lúc ghi.
 
 Kết nối: biến môi trường PDM_CSDL (chuỗi kết nối SQLAlchemy), mặc định
     postgresql+psycopg://postgres@localhost:5432/tngt
-Mật khẩu KHÔNG ghi trong code: đặt biến môi trường PGPASSWORD (thư viện psycopg tự đọc).
+Mật khẩu không ghi trong code: đặt biến môi trường PGPASSWORD (thư viện psycopg tự đọc).
 Chạy thử khi chưa cài PostgreSQL: đặt PDM_CSDL=sqlite:///D:/PDM/tngt.db (không có khoá, schema thành tiền tố tên bảng).
-
-Cài thư viện: .venv/Scripts/python -m pip install sqlalchemy "psycopg[binary]"
-Kiểm tra kết nối: .venv/Scripts/python bai_tap_lon/csdl.py
 """
 from __future__ import annotations
 
 import os
 import sqlite3
-from pathlib import Path
 
 import pandas as pd
 
 URL = os.environ.get("PDM_CSDL", "postgresql+psycopg://postgres@localhost:5432/tngt")
 LA_SQLITE = URL.startswith("sqlite:///")
 
-# Thư mục của từng bước -> schema tương ứng
-SCHEMA_THEO_THU_MUC = {"1_thu_thap_du_lieu": "thu_thap", "2_tien_xu_ly": "tien_xu_ly", "3_mo_hinh": "mo_hinh"}
 KHOA_VU = ["nguon", "dong_goc"]
 
 # (schema, bảng) -> cột khoá chính
 KHOA_CHINH: dict[tuple[str, str], list[str]] = {
     **{("thu_thap", t): KHOA_VU for t in ("du_lieu_tich_hop", "bang_loi", "bang_mo_rong")},
     ("thu_thap", "tu_dien_du_lieu"): ["ten_cot"],
-    **{("tien_xu_ly", t): KHOA_VU for t in ("tai_nan_loi_sach", "tai_nan_mo_rong_sach", "train", "test", "train_fe",
-                                            "test_fe", "train_fe_khong_dia_ly", "test_fe_khong_dia_ly", "giao_dich")},
-    ("tien_xu_ly", "tu_dien_sach"): ["bang", "ten_cot"],
-    ("tien_xu_ly", "ho_so_tinh"): ["tinh"],
-    ("mo_hinh", "ho_so_tinh_cum"): ["tinh"],
-    ("mo_hinh", "ket_qua_phan_loai"): ["huong", "mo_hinh"],
-    ("mo_hinh", "ket_qua_hoi_quy"): ["mo_hinh"],
-    ("mo_hinh", "bang_so_vu_theo_o"): ["ky", "vung", "khung_gio", "thu"],
-    ("mo_hinh", "bang_thoi_diem_den"): ["khung_gio", "thu"],
-    ("mo_hinh", "chia_phan_loai"): KHOA_VU,
-    ("mo_hinh", "chia_hoi_quy"): ["ky"],
-    ("mo_hinh", "ung_vien"): ["bai_toan", "mo_hinh"],
-    ("mo_hinh", "huan_luyen"): ["bai_toan", "huong", "mo_hinh"],
-    ("mo_hinh", "cum_tinh"): ["tinh"],
-    ("mo_hinh", "tap_pho_bien"): ["tap"],
-    ("mo_hinh", "luat_ket_hop"): ["ve_trai", "ve_phai"],
-    ("mo_hinh", "danh_gia_ban_dau"): ["bai_toan", "huong", "mo_hinh", "tap", "chi_so"],
-    ("mo_hinh", "luat_theo_nam"): ["ve_trai", "ve_phai", "nam"],
-    ("mo_hinh", "kiem_dinh_cheo"): ["bai_toan", "huong", "mo_hinh", "lan", "tap", "chi_so"],
-    ("mo_hinh", "tinh_chinh"): ["bai_toan", "huong", "mo_hinh", "tham_so", "chi_so"],
-    ("mo_hinh", "ket_qua_test"): ["bai_toan", "huong", "mo_hinh", "chi_so"],
-    ("mo_hinh", "cum_tinh_cuoi"): ["tinh"],
-    ("mo_hinh", "luat_cuoi"): ["ve_trai", "ve_phai"],
+    **{("tien_xu_ly", t): KHOA_VU for t in ("tai_nan_loi_sach", "tai_nan_mo_rong_sach")},
+    ("tien_xu_ly", "ten_duong_chuan"): ["ten_goc"],
+    ("tien_xu_ly", "tuyen_nam"): ["tinh", "ten_chuan", "nam"],
+    ("mo_hinh_tuyen", "nhan_tuyen"): ["tinh", "ten_chuan"],
+    ("mo_hinh_tuyen", "ho_so_cum"): ["nhan"],
+    ("mo_hinh_tuyen", "chuyen_nhom"): ["tu_nam", "den_nam", "tu", "den"],
+    ("mo_hinh_tuyen", "nhan_theo_nam"): ["tinh", "ten_chuan", "nam"],
+    ("mo_hinh_tuyen", "chon_k"): ["k"],
+    ("mo_hinh_tuyen", "danh_gia_mo_hinh"): ["mo_hinh"],
 }
 # (schema, bảng) -> (cột, bảng được tham chiếu): mỗi vụ của bảng con phải có trong bảng cha
 KHOA_NGOAI: dict[tuple[str, str], tuple[list[str], str]] = {
     ("thu_thap", "bang_mo_rong"): (KHOA_VU, "thu_thap.bang_loi"),
     ("tien_xu_ly", "tai_nan_mo_rong_sach"): (KHOA_VU, "tien_xu_ly.tai_nan_loi_sach"),
-    **{("tien_xu_ly", t): (KHOA_VU, "tien_xu_ly.tai_nan_loi_sach")
-       for t in ("train", "test", "train_fe", "test_fe", "train_fe_khong_dia_ly", "test_fe_khong_dia_ly", "giao_dich")},
-    ("mo_hinh", "chia_phan_loai"): (KHOA_VU, "tien_xu_ly.tai_nan_loi_sach"),
 }
 CHI_MUC: dict[tuple[str, str], list[str]] = {
     ("thu_thap", "bang_loi"): ["tinh", "ngay"],
@@ -77,12 +49,7 @@ CHI_MUC: dict[tuple[str, str], list[str]] = {
 }
 
 _ENGINE = None
-
-
-def schema_cua(noi: str | Path) -> str:
-    """Nhận tên schema hoặc thư mục của một bước (vd .../2_tien_xu_ly) và trả về schema."""
-    ten = Path(str(noi)).name                     # "D:/PDM/.../2_tien_xu_ly" -> "2_tien_xu_ly"; "mo_hinh" giữ nguyên
-    return SCHEMA_THEO_THU_MUC.get(ten, ten)
+BANG_KIEU = "_kieu_cot"   # bảng phụ trong mỗi schema: kiểu pandas của từng cột
 
 
 def _engine():
@@ -114,9 +81,8 @@ def _chep_copy(bang, cn, cot, dong) -> None:
             cp.write_row(d)
 
 
-def ghi(df: pd.DataFrame, noi: str | Path, ten: str) -> None:
+def ghi(df: pd.DataFrame, schema: str, ten: str) -> None:
     """Ghi đè bảng schema.ten bằng df, rồi tạo khoá chính, khoá ngoại, chỉ mục nếu có khai báo."""
-    schema = schema_cua(noi)
     df = df.reset_index(drop=True)
     kieu = _bang_kieu(df, ten)
     if LA_SQLITE:
@@ -154,10 +120,6 @@ def ghi(df: pd.DataFrame, noi: str | Path, ten: str) -> None:
         cn.execute(text(f"DELETE FROM {bang_k} WHERE bang = :t"), {"t": ten})
         kieu.to_sql(BANG_KIEU, cn, schema=schema, if_exists="append", index=False, method=_chep_copy)
 
-
-BANG_KIEU = "_kieu_cot"      # bảng phụ trong mỗi schema: kiểu pandas của từng cột, để đọc ra đúng như lúc ghi
-
-
 def _bang_kieu(df: pd.DataFrame, ten: str) -> pd.DataFrame:
     return pd.DataFrame({"bang": ten, "cot": df.columns, "kieu": [str(k) for k in df.dtypes]})
 
@@ -181,9 +143,8 @@ def _tra_kieu(df: pd.DataFrame, kieu: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
-def doc(noi: str | Path, ten: str) -> pd.DataFrame:
+def doc(schema: str, ten: str) -> pd.DataFrame:
     """Đọc toàn bộ bảng schema.ten."""
-    schema = schema_cua(noi)
     if LA_SQLITE:
         with _sqlite() as cn:
             df = pd.read_sql(f"SELECT * FROM {_q(schema + '__' + ten)}", cn)
@@ -198,8 +159,7 @@ def doc(noi: str | Path, ten: str) -> pd.DataFrame:
     return _tra_kieu(df, kieu)
 
 
-def co_bang(noi: str | Path, ten: str) -> bool:
-    schema = schema_cua(noi)
+def co_bang(schema: str, ten: str) -> bool:
     try:
         if LA_SQLITE:
             with _sqlite() as cn:
@@ -237,5 +197,5 @@ if __name__ == "__main__":
         print(truy_van("SELECT version()").iloc[0, 0])
         print(truy_van("""SELECT table_schema AS schema, table_name AS bang
                           FROM information_schema.tables
-                          WHERE table_schema IN ('thu_thap', 'tien_xu_ly', 'mo_hinh') AND table_name <> '_kieu_cot'
+                          WHERE table_schema IN ('thu_thap', 'tien_xu_ly', 'mo_hinh_tuyen') AND table_name <> '_kieu_cot'
                           ORDER BY 1, 2""").to_string(index=False))
