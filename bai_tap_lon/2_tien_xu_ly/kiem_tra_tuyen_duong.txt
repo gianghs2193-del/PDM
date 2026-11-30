@@ -1,0 +1,65 @@
+BÁO CÁO TẠO BẢNG TUYẾN ĐƯỜNG THEO NĂM
+======================================================================
+
+[1] CHUẨN HOÁ TÊN ĐƯỜNG: 33,062 vụ
+    Không có tên đường        :  9,253 vụ (28.0%)
+    Tên chung chung           :  1,332 vụ (4.0%)  vd: Đường liên xã, Tỉnh Lộ, Đường liên thôn, Đường nông thôn, Đường bê tông liên thôn
+    Cột tên đường: 5,790 cách viết -> 4,371 tên chuẩn
+    Tuyến lấy từ đâu:
+      ten_duong                22,477 vụ (68.0%)
+      không xác định được       7,557 vụ (22.9%)
+      km                        1,885 vụ (5.7%)
+      dia_diem (tên phố)          710 vụ (2.1%)
+      dia_diem                    433 vụ (1.3%)
+    -> Có tuyến xác định      : 25,505 vụ (77.1%)
+    30 vụ lấy tên tuyến từ cột km / địa điểm (ngẫu nhiên, để soát bằng mắt):
+      Quảng Bình     Km 606+750 Quốc Lộ 1A, Thôn Dy Luân, Xã Quảng Tùng         -> ql1a
+      Hòa Bình       Km 3+200 Đường DT 436                                      -> dt436
+      Quảng Ngãi     Km 1062+350, QL 1A Thuộc TDP 4, TT La Hà                   -> ql1a
+      Bạc Liêu       Đường QL 91C, Khóm 8, Phường 5, Bạc Liêu, Bạc Liêu         -> ql91c
+      Thanh Hóa      Km 16+900, Tỉnh Lộ 515 Thuộc Địa Phận Xã Xuân Hồng, Thọ Xu -> dt515
+      Thừa Thiên Huế Km 3+470 TL 10G, Thủy Lương, Hương Thủy, Thừa Thiên Huế    -> dt10g
+      Quảng Bình     Km12+550 Quốc Lộ 12A                                       -> ql12a
+      Hải Phòng      431 Đường Hùng Vương, Hùng Vương, Hồng Bàng, Hải Phòng     -> hung vuong
+      Lào Cai        Km 13 Tỉnh Lộ 152                                          -> dt152
+      Bình Dương     Đường ĐT 750, Ấp 3, Tân Long, Phú Giáo, Bình Dương         -> dt750
+      Bình Dương     Đường ĐT 750, Ấp 4, Tân Long, Phú Giáo, Bình Dương         -> dt750
+      Hà Nội         Đường KCN Phú Thị, Phú Thị, Gia Lâm, Hà Nội                -> kcn phu thi
+      Hồ Chí Minh    744 Quốc Lộ 1, Kp.11                                       -> ql1a
+      Lai Châu       Km27+280 QL12                                              -> ql12
+      Thanh Hóa      Đường Duyên Hải Thuộc Thôn 9, Quảng Thái, Quảng Xương, Tha -> duyen hai
+      Thừa Thiên Huế 167 Đường Nguyễn Trãi, Tây Lộc, Huế, Thừa Thiên Huế        -> nguyen trai
+      Bình Thuận     Km 1684+600 Ql1A, Thôn 1                                   -> ql1a
+      Hà Nội         Km7+800 QL5 Trâu Quỳ                                       -> ql5
+      Hòa Bình       Km 17+430 Đường Hòa Lạc, Hòa Bình, Hòa Bình                -> hoa lac
+      Hồ Chí Minh    Gần Cột Đèn TL1S/36 Đường Dẫn Cao Tốc TP.HCM- Long Thành-  -> dt1s
+      Thừa Thiên Huế 189 Đường Hùng Vương, An Cựu, Huế, Thừa Thiên Huế          -> hung vuong
+      Cần Thơ        Tuyến QL80 Ấp Qui Lân 5, X Thạnh Quới, H Vĩnh Thạnh, TP Cầ -> ql80
+      Hồ Chí Minh    Tại Gần Trụ Đèn Số T1.10 Trên Cầu Vượt Gò Mây Đường Quốc L -> ql1a
+      Hồ Chí Minh    Gần Trụ Đèn Chiếu Sáng Công Cộng Số 37 Cầu Vượt Tỉnh Lộ 10 -> dt10b
+      Nghệ An        Km 60+900m, QL 48, Đồng Hợp, Quỳ Hợp, Nghệ An              -> ql48
+      Lai Châu       Km 8+444 QL279D                                            -> ql279d
+      Bến Tre        Đường ĐX01 Thuộc Ấp Thạnh Mỹ, Mỹ Hưng, Thạnh Phú, Bến Tre  -> dx01
+      Ninh Thuận     Km 1587+900m QL1A Thôn Lạc Sơn 1                           -> ql1a
+      Hưng Yên       Km 24+236 QL5                                              -> ql5
+      Cao Bằng       Km 276+615,Ql3                                             -> ql3
+    Vụ vẫn không xác định được, theo cấp đường: Đường huyện 1,958, Đường xã 1,785, Không rõ 1,629, Đường tỉnh 1,001, Quốc lộ 960, Khác 187, Cao tốc 37
+    Tên chuẩn gộp nhiều cách viết nhất:
+      ql1a               <-  26 cách viết: Quoc lo 1A | Quốc lộ 1 | Quốc lộ 1A | QLI | QL 1A | QL1A
+      ql13               <-  20 cách viết: Quốc lộ 13 | Quôc Lộ 13 | QL13-VĐ4 | Quốc Lộ 13 + Lê Hồng Phong | Quốc Lộ 13 + Ngô Gia Tự | đường Quốc Lộ 13 + đường Phú Lợi
+      dt743              <-   9 cách viết: ĐT 743 | ĐT 743 C | ĐT 743 A Đông Tác, | ĐT743+MPTV | ĐT 743 A | ĐT 743 + 30/4
+      dt747              <-   9 cách viết: ĐT 747 | ĐT747 + ĐT747B | DT747 | ĐT747 | ĐT 747, Bình Mỹ | ĐT 747, ấp Bình Cơ
+      dt746              <-   8 cách viết: ĐT 746 | DT 746 | ĐT 746 Tân Mỹ | ĐT 746 Thường Tân+ Thường Tân 08 | ĐT 746+ Thường Tân 08 | ĐT746
+      dt741              <-   8 cách viết: DT741 | ĐT741 | ĐT 741 | ĐT741+MPTV | ĐT 741 B | ĐT 741 Tân Bình
+
+[2] BẢNG TUYẾN × NĂM BÁO CÁO (tuyến = tỉnh × tên chuẩn; 2020, 2021: 12 tháng, 2022: 8 tháng)
+    Tuyến nhiều nạn nhân nhất mỗi tháng (2021):
+      Tiền Giang | ql1a                 144 vụ,  60 chết,  87 bị thương ->  12.2 nạn nhân/tháng
+      Bình Thuận | ql1a                 104 vụ,  81 chết,  36 bị thương ->   9.8 nạn nhân/tháng
+      Thừa Thiên Huế | ql1a              93 vụ,  47 chết,  60 bị thương ->   8.9 nạn nhân/tháng
+      Hồ Chí Minh | ql1a                181 vụ,  44 chết,  47 bị thương ->   7.6 nạn nhân/tháng
+      Thanh Hóa | ql1a                   90 vụ,  28 chết,  59 bị thương ->   7.2 nạn nhân/tháng
+      Bình Phước | ql14                  59 vụ,  49 chết,  35 bị thương ->   7.0 nạn nhân/tháng
+
+[3] Lưu
+    5,790 dòng -> tien_xu_ly.ten_duong_chuan | 8,662 dòng -> tien_xu_ly.tuyen_nam

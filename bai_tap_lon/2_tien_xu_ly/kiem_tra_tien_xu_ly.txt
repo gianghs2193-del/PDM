@@ -33,13 +33,13 @@ BÁO CÁO TIỀN XỬ LÝ DỮ LIỆU
     huyen     : 674 -> 674 giá trị khác nhau | 0 ô đổi
     xa        : sửa dấu thanh đặt sai ở 191 ô, vd “Cẩm Hòang” -> “Cẩm Hoàng”; “Hòai Châu Bắc” -> “Hoài Châu Bắc”
     xa        : 4,905 -> 4,903 giá trị khác nhau | 15 ô đổi | vd “Phú GIa” / “Phú Gia” -> “Phú Gia”; “Sơn Thuỷ” / “Sơn Thủy” -> “Sơn Thủy”
-    ten_duong : chuẩn hoá mã Unicode (NFC) ở 256 ô — chữ nhìn giống hệt nhưng máy coi là khác
+    ten_duong : chuẩn hoá mã Unicode (NFC) ở 256 ô; chữ nhìn giống hệt nhưng máy coi là khác
     ten_duong : sửa dấu thanh đặt sai ở 5 ô, vd “Giao lộ Bùi Công Minh - Đường quy họach số 16” -> “Giao lộ Bùi Công Minh - Đường quy hoạch số 16”; “Giao lộ TL44A - Đường quy họach số 7” -> “Giao lộ TL44A - Đường quy hoạch số 7”
     ten_duong : 6,469 -> 5,793 giá trị khác nhau | 1,779 ô đổi | vd “22 THÁNG 12” / “22 tháng 12” -> “22 tháng 12”; “23 Tháng 8” / “23 tháng 8” -> “23 tháng 8”; “2C” / “2c” -> “2c”
-    km        : chuẩn hoá mã Unicode (NFC) ở 342 ô — chữ nhìn giống hệt nhưng máy coi là khác
+    km        : chuẩn hoá mã Unicode (NFC) ở 342 ô; chữ nhìn giống hệt nhưng máy coi là khác
     km        : sửa dấu thanh đặt sai ở 1 ô, vd “Đọan 4 Tuyến Tránh Quốc Lộ 60 Thuộc Ấp Bình Thới” -> “Đoạn 4 Tuyến Tránh Quốc Lộ 60 Thuộc Ấp Bình Thới”
     km        : 21,027 -> 20,876 giá trị khác nhau | 163 ô đổi | vd “220 BIS Nguyễn Hữu Cảnh” / “220 Bis Nguyễn Hữu Cảnh” -> “220 Bis Nguyễn Hữu Cảnh”; “CẦU BÌNH LỢI” / “Cầu Bình Lợi” -> “Cầu Bình Lợi”; “CẦU BÌNH ĐIỀN” / “Cầu Bình Điền” -> “Cầu Bình Điền”
-    dia_diem  : chuẩn hoá mã Unicode (NFC) ở 422 ô — chữ nhìn giống hệt nhưng máy coi là khác
+    dia_diem  : chuẩn hoá mã Unicode (NFC) ở 422 ô; chữ nhìn giống hệt nhưng máy coi là khác
     dia_diem  : sửa dấu thanh đặt sai ở 491 ô, vd “0 + 500, Hòan Lão, Bố Trạch, Quảng Bình” -> “0 + 500, Hoàn Lão, Bố Trạch, Quảng Bình”; “11 + 700, Quốc Lộ 1A, Hòang Đồng, Lạng Sơn, Lạng Sơn” -> “11 + 700, Quốc Lộ 1A, Hoàng Đồng, Lạng Sơn, Lạng Sơn”
     dia_diem  : 30,744 -> 30,689 giá trị khác nhau | 52 ô đổi | vd “10B, TÔN ĐỨC THẮNG, Bến Nghé, 1, Hồ Chí Minh” / “10B, Tôn Đức Thắng, Bến Nghé, 1, Hồ Chí Minh” -> “10B, Tôn Đức Thắng, Bến Nghé, 1, Hồ Chí Minh”; “1A, TÔN ĐỨC THẮNG, Bến Nghé, 1, Hồ Chí Minh” / “1A, Tôn Đức Thắng, Bến Nghé, 1, Hồ Chí Minh” -> “1A, Tôn Đức Thắng, Bến Nghé, 1, Hồ Chí Minh”; “220 BIS Nguyễn Hữu Cảnh, 22, Bình Thạnh, Hồ Chí Minh” / “220 Bis Nguyễn Hữu Cảnh, 22, Bình Thạnh, Hồ Chí Minh” -> “220 Bis Nguyễn Hữu Cảnh, 22, Bình Thạnh, Hồ Chí Minh”
   b) Cột nhiều giá trị (ngăn bởi ';'): tách, sửa chính tả, bỏ phần lặp, ghép lại:
@@ -49,7 +49,7 @@ BÁO CÁO TIỀN XỬ LÝ DỮ LIỆU
   c) Nhãn đồng nghĩa và lỗi chính tả trong cột phân loại:
     kieu_va_cham: “Các trường hợp khác” -> “Trường hợp khác” (416 ô)
     kieu_va_cham: sửa chính tả ở 121 ô
-  d) Trùng thực thể: trùng ngay, gio, tinh, huyen, dia_diem, so_chet, so_bi_thuong -> coi là MỘT vụ nhập nhiều lần
+  d) Trùng thực thể: trùng ngay, gio, tinh, huyen, dia_diem, so_chet, so_bi_thuong -> coi là một vụ nhập nhiều lần
       13/11/2020 15:30:00, Đông Anh, Hà Nội: 2 bản ghi, khác ở 6 cột (loai_duong, cap_duong, pt1_tinh_trang, …) -> giữ dòng 1593 (45 ô có giá trị), xoá dòng 1594
       22/10/2020 23:45:00, Tân Bình, Hồ Chí Minh: 2 bản ghi, khác ở 3 cột (pt1_tinh_trang, do_rong_duong, to_chuc_gt) -> giữ dòng 2606 (44 ô có giá trị), xoá dòng 2605
       16/10/2020 01:45:00, Ba Đình, Hà Nội: 2 bản ghi, khác ở 5 cột (loai_duong, ten_duong, cap_duong, …) -> giữ dòng 2885 (35 ô có giá trị), xoá dòng 2884
@@ -70,7 +70,7 @@ BÁO CÁO TIỀN XỬ LÝ DỮ LIỆU
     Bảng lõi: 33,079 -> 33,062 | bảng mở rộng: 25,679 -> 25,663 | không còn bản ghi trùng thực thể (co_trung_khoa = 0)
 
 [5] Ngoại lai
-  a) Phát hiện bằng thống kê (IQR và z-score) — chỉ báo cáo, không sửa:
+  a) Phát hiện bằng thống kê (IQR và z-score), chỉ báo cáo, không sửa:
     so_chet     : Q1 = 0, Q3 = 1, ngưỡng trên IQR = Q3 + 1,5×(Q3 − Q1) = 2.5 -> 83 giá trị (0.3%) | |z| > 3: 83 giá trị | lớn nhất 15
     so_bi_thuong: Q1 = 0, Q3 = 1, ngưỡng trên IQR = Q3 + 1,5×(Q3 − Q1) = 2.5 -> 758 giá trị (2.3%) | |z| > 3: 165 giá trị | lớn nhất 34
     thiet_hai   : Q1 = 0, Q3 = 5, ngưỡng trên IQR = Q3 + 1,5×(Q3 − Q1) = 12.5 -> 2,844 giá trị (11.1%) | |z| > 3: 1 giá trị | lớn nhất 2.65996e+07
@@ -80,26 +80,13 @@ BÁO CÁO TIỀN XỬ LÝ DỮ LIỆU
     nguồn 2021, dòng Excel 4703: 64,990 triệu đồng -> để trống
     nguồn 2021, dòng Excel 7916: 26,599,590 triệu đồng -> để trống
     2 giá trị > 10,000 triệu đồng -> trống, gắn cờ thiet_hai_ngoai_lai; giữ bản ghi
-    Mâu thuẫn thương vong / phân loại (co_lech_thuong_vong = 1): 121 bản ghi -> KHÔNG sửa số liệu; loại khỏi phân tích dùng phan_loai
+    Mâu thuẫn thương vong / phân loại (co_lech_thuong_vong = 1): 121 bản ghi -> không sửa số liệu; loại khỏi phân tích dùng phan_loai
     nguồn 2021, dòng Excel 5713: 33 bị can trong một vụ -> để trống
     nguồn 2021, dòng Excel 8319: 34 bị can trong một vụ -> để trống
     nguồn 2021, dòng Excel 10306: 85 bị can trong một vụ -> để trống
     3 giá trị so_bi_can > 10 -> trống, gắn cờ so_bi_can_ngoai_lai; giữ bản ghi
 
-[6] Cờ theo tỉnh
-  a) Nhập đủ thông tin điều kiện (bảng mở rộng, 2020–2021):
-    Tiêu chí: tỉ lệ trống của thoi_tiet theo tỉnh < 20% -> 16/63 tỉnh, 4,040/25,663 bản ghi (cờ tinh_nhap_day_du)
-    Tỉnh nhập đủ: An Giang, Bà Rịa - Vũng Tàu, Bình Phước, Bắc Kạn, Bắc Ninh, Hà Tĩnh, Hòa Bình, Hậu Giang, Kiên Giang, Long An, Lâm Đồng, Ninh Thuận, Quảng Nam, Sơn La, Trà Vinh, Điện Biên
-    Tỉnh trống > 90%: Bến Tre, Hưng Yên, Ninh Bình, Quảng Ninh, Sóc Trăng, Thanh Hóa, Vĩnh Long
-  b) Ghi nhận cả vụ không có người chết (bảng lõi, cả 3 năm):
-    Tiêu chí: tỉ lệ vụ có người chết của tỉnh <= 50% -> 21/63 tỉnh, 18,264/33,062 vụ (cờ tinh_ghi_ca_vu_nhe)
-    Độ nhạy: ngưỡng 40% -> 12 tỉnh, 12,481 vụ
-    Độ nhạy: ngưỡng 60% -> 35 tỉnh, 24,956 vụ
-    Tỉnh: Bà Rịa - Vũng Tàu, Bình Dương, Bắc Giang, Bắc Kạn, Cao Bằng, Cà Mau, Hà Nội, Hồ Chí Minh, Lai Châu, Lào Cai, Nam Định, Ninh Bình, Ninh Thuận, Thanh Hóa, Thái Bình, Thái Nguyên, Thừa Thiên Huế, Tuyên Quang, Tây Ninh, Yên Bái, Điện Biên
-    Tương quan theo tỉnh giữa tỉ lệ trống thoi_tiet và tỉ lệ có người chết: r = -0.11 -> hai cờ đo hai việc khác nhau (điền đủ ô / ghi đủ loại vụ)
-    Tỉnh có tỉ lệ chết rất cao nhiều khả năng chỉ ghi vụ nghiêm trọng. Dùng cờ này để chạy lại phân tích trên nhóm tỉnh ghi nhận rộng hơn và so kết luận. Cờ suy ra từ nhãn nên KHÔNG dùng làm đặc trưng dự báo.
-
-[7] Ô trống
+[6] Ô trống
   a) Trống mang nghĩa 'không có' (giả định theo cách nhập liệu của nguồn):
     so_bi_can: 24,267 ô trống -> 0 (không có bị can); 3 ô ngoại lai giữ trống
     bo_tron: 24,989 ô trống -> 'Không bỏ trốn'
@@ -121,16 +108,8 @@ BÁO CÁO TIỀN XỬ LÝ DỮ LIỆU
     nguyen_nhan           :  8,260 ô (32.2%)
     hinh_thuc_xu_ly       : 16,389 ô (63.9%)
 
-[8] Kiểm tra toàn vẹn và lưu
+[7] Kiểm tra toàn vẹn và lưu
     Khoá duy nhất ở cả hai bảng; mọi bản ghi bảng mở rộng đều có trong bảng lõi
-    tai_nan_loi_sach    : 33,062 dòng × 33 cột (trước: 33,086 dòng)
-    tai_nan_mo_rong_sach: 25,663 dòng × 50 cột (trước: 25,684 dòng)
+    tai_nan_loi_sach    : 33,062 dòng × 32 cột (trước: 33,086 dòng)
+    tai_nan_mo_rong_sach: 25,663 dòng × 49 cột (trước: 25,684 dòng)
     Vụ có người chết: 15,514/33,062 (46.9%)
-    [khoá / truy vết] 5 cột: nguon, file_goc, dong_goc, nguon, dong_goc
-    [thuộc tính gốc — đã có đặc trưng suy ra thay thế] 3 cột: ngay, gio, loai_duong
-    [đặc trưng] 37 cột: tinh, gio_so, khung_gio, thu, cuoi_tuan, thang, vung, mua, dip_tet, giai_doan_covid, cap_duong, khu_vuc, pt1_nhom, pt1_loai, pt2_nhom, pt2_loai, pt3_nhom, pt3_loai, pt4_nhom, pt4_loai, pt5_nhom, pt5_loai, thoi_tiet, mat_do_gt, hinh_thuc_va_cham, kieu_va_cham, dang_duong, loai_mat_duong, do_rong_duong, tinh_trang_mat_duong, to_chuc_gt, nut_gt, vong_xuyen, giao_duong_sat, den_tin_hieu, bien_bao, den_chieu_sang
-    [địa bàn chi tiết / văn bản — không dùng trực tiếp] 5 cột: huyen, xa, ten_duong, km, dia_diem
-    [rò rỉ nhãn — không dùng làm đầu vào dự đoán] 15 cột: so_chet, so_bi_thuong, so_thuong_nang, so_thuong_nhe, thiet_hai, phan_loai, pt1_tinh_trang, pt2_tinh_trang, pt3_tinh_trang, pt4_tinh_trang, pt5_tinh_trang, hinh_thuc_xu_ly, so_bi_can, co_lech_thuong_vong, thiet_hai_ngoai_lai
-    [cờ kiểm tra / lọc] 9 cột: co_trung_khoa, co_ngay_loi, co_gio_loi, gio_da_sua, co_gio_mac_dinh, thang_khong_tron, tinh_ghi_ca_vu_nhe, so_bi_can_ngoai_lai, tinh_nhap_day_du
-    [nhãn] 1 cột: co_nguoi_chet
-    [biết sau điều tra — dùng cho mô tả / luật kết hợp, cân nhắc khi dự đoán] 8 cột: pt1_gay_tn, pt2_gay_tn, pt3_gay_tn, pt4_gay_tn, pt5_gay_tn, bo_tron, nguyen_nhan, loi_vi_pham

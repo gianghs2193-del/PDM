@@ -1,9 +1,8 @@
-"""TIỀN XỬ LÝ DỮ LIỆU — Tai nạn giao thông đường bộ Việt Nam (2020 – 8 tháng 2022)
+"""Tiền xử lý dữ liệu: tai nạn giao thông đường bộ Việt Nam (2020 – 8 tháng 2022)
 
-Đầu vào  : bảng thu_thap.bang_loi, thu_thap.bang_mo_rong (PostgreSQL) của bước 1 (bai_tap_lon/1_thu_thap_du_lieu) — KHÔNG ghi đè.
+Đầu vào  : bảng thu_thap.bang_loi, thu_thap.bang_mo_rong (PostgreSQL) của bước 1 (bai_tap_lon/1_thu_thap_du_lieu), không ghi đè bảng gốc.
 Đầu ra   : tai_nan_loi_sach      (mọi nguồn, 1 dòng = 1 vụ)
            tai_nan_mo_rong_sach  (2020–2021, nối với bảng lõi qua khoá nguon + dong_goc)
-           tu_dien_sach.csv      (vai trò từng cột: đặc trưng / nhãn / rò rỉ nhãn / cờ ...)
            kiem_tra_tien_xu_ly.txt (số bản ghi / giá trị bị ảnh hưởng của từng thao tác; cũng in ra màn hình)
 
 Các thao tác (theo thứ tự):
@@ -15,16 +14,10 @@ Các thao tác (theo thứ tự):
        xoá bản ghi không có bất kỳ thông tin địa điểm
     5. Ngoại lai: phát hiện bằng IQR và z-score (chỉ báo cáo); giá trị vô lý (thiệt hại > 10 tỷ, số bị can > 10)
        -> để trống, gắn cờ
-    6. Cờ theo tỉnh: nhập đủ thông tin điều kiện (2020–2021); ghi nhận cả vụ không có người chết (cả 3 năm)
-    7. Ô trống: mang nghĩa "không có" -> điền giá trị tương ứng; do không nhập -> "Không rõ"
-    8. Gán vai trò cột, kiểm tra toàn vẹn, lưu
+    6. Ô trống: mang nghĩa "không có" -> điền giá trị tương ứng; do không nhập -> "Không rõ"
+    7. Kiểm tra toàn vẹn, lưu
 
-KHÔNG làm ở bước này: rút đặc trưng mới (chỉ dùng 12 đặc trưng nhóm A có sẵn từ bước 1), mã hoá one-hot, chuẩn hoá số (phụ thuộc thuật toán -> để ở bước mô hình).
-
-Chạy (từ thư mục D:/PDM, sau khi đã chạy thu_thap.py):
-       .venv/Scripts/python bai_tap_lon/2_tien_xu_ly/tien_xu_ly.py
-Giai đoạn 2 – Tiền xử lý gồm 4 script chạy lần lượt trong thư mục này:
-       tien_xu_ly.py (làm sạch) -> bien_doi.py -> ky_nghe_dac_trung.py -> pipeline.py
+Bước này không rút đặc trưng mới: chỉ dùng 12 đặc trưng nhóm A có sẵn từ bước 1.
 """
 from __future__ import annotations
 
@@ -39,18 +32,16 @@ from pathlib import Path
 import pandas as pd
 
 GOC = Path(__file__).resolve().parent
-sys.path.insert(0, str(GOC.parent))  # để import csdl.py (bai_tap_lon/) — đọc/ghi bảng trong PostgreSQL
+sys.path.insert(0, str(GOC.parent))
 import csdl  # noqa: E402
 log = logging.getLogger("tien_xu_ly")
 BC: list[str] = ["BÁO CÁO TIỀN XỬ LÝ DỮ LIỆU", "=" * 70]
 
 KHOA = ["nguon", "dong_goc"]
 KHONG_RO = "Không rõ"
-NGUONG_THIEU_TINH = 0.20      # tỉnh "nhập đủ" nếu tỉ lệ trống của thoi_tiet < 20%
-NGUONG_THIET_HAI = 10_000     # triệu đồng (10 tỷ) — lớn hơn thì coi là nhập sai
+NGUONG_THIET_HAI = 10_000     # triệu đồng (10 tỷ); lớn hơn thì coi là nhập sai
 NGUONG_BI_CAN = 10            # số bị can trong một vụ; lớn hơn thì coi là nhập sai (giá trị thật: 0–3, rồi 33, 34, 85)
-NGUONG_VU_NHE = 0.50          # tỉnh "ghi nhận cả vụ không có người chết" nếu tỉ lệ vụ có người chết của tỉnh <= 50%
-# Hai bản ghi trùng các thuộc tính này coi là CÙNG MỘT VỤ được nhập nhiều lần
+# Hai bản ghi trùng các thuộc tính này coi là cùng một vụ được nhập nhiều lần
 KHOA_THUC_THE = ["ngay", "gio", "tinh", "huyen", "dia_diem", "so_chet", "so_bi_thuong"]
 # Chuẩn hoá nhãn: lỗi chính tả và nhãn đồng nghĩa đã kiểm tra trên dữ liệu (cũ -> mới)
 SUA_CHU = {"phần đương": "phần đường", "rẻ phải": "rẽ phải"}
@@ -64,17 +55,8 @@ DAC_TRUNG_A = ["gio_so", "khung_gio", "thu", "cuoi_tuan", "thang", "vung", "mua"
 COT_KHONG_RO = ["thoi_tiet", "mat_do_gt", "hinh_thuc_va_cham", "kieu_va_cham", "dang_duong", "loai_mat_duong",
                 "do_rong_duong", "tinh_trang_mat_duong", "to_chuc_gt", "nut_gt", "bien_bao", "den_chieu_sang",
                 "nguyen_nhan", "hinh_thuc_xu_ly"]
-# Vai trò cột (ghi vào tu_dien_sach.csv)
-RO_RI = ["phan_loai", "so_chet", "so_bi_thuong", "so_thuong_nang", "so_thuong_nhe", "thiet_hai",
-         "thiet_hai_ngoai_lai", "hinh_thuc_xu_ly", "so_bi_can", "co_lech_thuong_vong",
-         *[f"pt{i}_tinh_trang" for i in range(1, 6)]]
-SAU_DIEU_TRA = ["nguyen_nhan", "loi_vi_pham", "bo_tron", *[f"pt{i}_gay_tn" for i in range(1, 6)]]
-CO_KIEM_TRA = ["co_trung_khoa", "co_ngay_loi", "co_gio_loi", "gio_da_sua", "co_gio_mac_dinh", "thang_khong_tron",
-               "tinh_nhap_day_du", "tinh_ghi_ca_vu_nhe", "so_bi_can_ngoai_lai"]
-VAN_BAN = ["huyen", "xa", "ten_duong", "km", "dia_diem"]
 
 
-# ---------------------------------------------------------------------------
 def cai_dat_nhat_ky() -> None:
     if log.handlers:
         return
@@ -103,20 +85,7 @@ def chuoi(gia_tri) -> pd.arrays.StringArray:
     return pd.array(list(gia_tri), dtype="string")
 
 
-def anh_xa(cot: pd.Series, ham) -> pd.arrays.StringArray:
-    """Ánh xạ từng giá trị; ô trống hoặc đã là 'Không rõ' -> 'Không rõ'."""
-    return chuoi(KHONG_RO if pd.isna(v) or v == KHONG_RO else ham(v) for v in cot)
-
-
-def phan_bo(cot: pd.Series) -> str:
-    dem = cot.value_counts(dropna=True)
-    trong = int(cot.isna().sum())
-    return "; ".join(f"{k}={v:,d}" for k, v in dem.items()) + (f"; (trống)={trong:,d}" if trong else "")
-
-
-# ---------------------------------------------------------------------------
 # 1. Trùng lặp
-# ---------------------------------------------------------------------------
 def xoa_trung_hoan_toan(loi: pd.DataFrame, mr: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
     p("\n[1] Bản ghi trùng hoàn toàn")
     day_du = loi.merge(mr, on=KHOA, how="left", validate="one_to_one")
@@ -135,9 +104,7 @@ def xoa_trung_hoan_toan(loi: pd.DataFrame, mr: pd.DataFrame) -> tuple[pd.DataFra
     return loi2, mr2
 
 
-# ---------------------------------------------------------------------------
 # 2–3. Thời gian
-# ---------------------------------------------------------------------------
 def xu_ly_thoi_gian(loi: pd.DataFrame) -> pd.DataFrame:
     p("\n[2] Giờ xảy ra")
     hop_le = r"([01]\d|2[0-3]):[0-5]\d(:[0-5]\d)?"
@@ -187,9 +154,7 @@ def xu_ly_thoi_gian(loi: pd.DataFrame) -> pd.DataFrame:
     return loi
 
 
-# ---------------------------------------------------------------------------
-# 4–6. Bảng mở rộng: ngoại lai, ô trống
-# ---------------------------------------------------------------------------
+# 4–6. Chuẩn hoá nhãn, trùng thực thể, ngoại lai, ô trống
 # Dấu thanh đặt ở nguyên âm đầu ("hòa", "Hòang") hay nguyên âm sau ("hoà", "Hoàng"): coi là một cách viết
 _THANH = {"oa": "àáảãạ", "oe": "èéẻẽẹ", "uy": "ỳýỷỹỵ"}
 _DAU_DAU = {"oa": "òóỏõọ", "oe": "òóỏõọ", "uy": "ùúủũụ"}
@@ -264,7 +229,7 @@ def chuan_hoa_nhan(loi: pd.DataFrame, mr: pd.DataFrame) -> tuple[pd.DataFrame, p
         loi[c] = pd.array([v if pd.isna(v) else unicodedata.normalize("NFC", v) for v in loi[c]], dtype="string")
         n_nfc = int((goc.notna() & (goc.astype("string") != loi[c])).sum())
         if n_nfc:
-            p(f"    {c:10s}: chuẩn hoá mã Unicode (NFC) ở {n_nfc:,d} ô — chữ nhìn giống hệt nhưng máy coi là khác")
+            p(f"    {c:10s}: chuẩn hoá mã Unicode (NFC) ở {n_nfc:,d} ô; chữ nhìn giống hệt nhưng máy coi là khác")
         cu = loi[c].copy()
         loi[c] = pd.array([sua_vi_tri_dau(v) for v in loi[c]], dtype="string")
         n_dau = int((cu.notna() & (cu.astype("string") != loi[c])).sum())
@@ -304,7 +269,7 @@ def chuan_hoa_nhan(loi: pd.DataFrame, mr: pd.DataFrame) -> tuple[pd.DataFrame, p
 def gop_trung_thuc_the(loi: pd.DataFrame, mr: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Một vụ được nhập nhiều lần: trùng ngày, giờ, tỉnh, huyện, địa điểm, số chết, số bị thương.
     Giữ bản ghi có nhiều ô có giá trị nhất (hoà thì giữ bản đầu), xoá các bản còn lại ở cả hai bảng."""
-    p(f"  d) Trùng thực thể: trùng {', '.join(KHOA_THUC_THE)} -> coi là MỘT vụ nhập nhiều lần")
+    p(f"  d) Trùng thực thể: trùng {', '.join(KHOA_THUC_THE)} -> coi là một vụ nhập nhiều lần")
     day_du = loi.merge(mr, on=KHOA, how="left", validate="one_to_one")
     noi_dung = [c for c in day_du.columns if c not in (*KHOA, "file_goc") and not c.startswith("co_")]
     co_khoa = day_du[KHOA_THUC_THE].notna().all(axis=1)
@@ -342,7 +307,7 @@ def gop_trung_thuc_the(loi: pd.DataFrame, mr: pd.DataFrame) -> tuple[pd.DataFram
 
 def xu_ly_gia_tri(loi: pd.DataFrame, mr: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
     p("\n[5] Ngoại lai")
-    p("  a) Phát hiện bằng thống kê (IQR và z-score) — chỉ báo cáo, không sửa:")
+    p("  a) Phát hiện bằng thống kê (IQR và z-score), chỉ báo cáo, không sửa:")
     for c, df in (("so_chet", loi), ("so_bi_thuong", loi), ("thiet_hai", mr), ("so_bi_can", mr)):
         v = pd.to_numeric(df[c], errors="coerce").dropna().astype(float)
         q1, q3 = v.quantile(0.25), v.quantile(0.75)
@@ -361,7 +326,7 @@ def xu_ly_gia_tri(loi: pd.DataFrame, mr: pd.DataFrame) -> tuple[pd.DataFrame, pd
     mr["thiet_hai"] = mr["thiet_hai"].where(~ngoai)
     p(f"    {int(ngoai.sum())} giá trị > {NGUONG_THIET_HAI:,d} triệu đồng -> trống, gắn cờ thiet_hai_ngoai_lai; giữ bản ghi")
     p(f"    Mâu thuẫn thương vong / phân loại (co_lech_thuong_vong = 1): {int(mr['co_lech_thuong_vong'].sum())} bản ghi"
-      " -> KHÔNG sửa số liệu; loại khỏi phân tích dùng phan_loai")
+      " -> không sửa số liệu; loại khỏi phân tích dùng phan_loai")
     ngoai = mr["so_bi_can"] > NGUONG_BI_CAN
     for ma, dong, v in mr.loc[ngoai, [*KHOA, "so_bi_can"]].itertuples(index=False):
         p(f"    nguồn {ma}, dòng Excel {dong}: {v:g} bị can trong một vụ -> để trống")
@@ -369,34 +334,7 @@ def xu_ly_gia_tri(loi: pd.DataFrame, mr: pd.DataFrame) -> tuple[pd.DataFrame, pd
     mr["so_bi_can"] = mr["so_bi_can"].where(~ngoai)
     p(f"    {int(ngoai.sum())} giá trị so_bi_can > {NGUONG_BI_CAN} -> trống, gắn cờ so_bi_can_ngoai_lai; giữ bản ghi")
 
-    p("\n[6] Cờ theo tỉnh")
-    p("  a) Nhập đủ thông tin điều kiện (bảng mở rộng, 2020–2021):")
-    tinh = mr[KHOA].merge(loi[[*KHOA, "tinh"]], on=KHOA, how="left", validate="one_to_one")["tinh"]
-    ti_le = mr["thoi_tiet"].isna().groupby(tinh.to_numpy()).mean()
-    du = sorted(ti_le[ti_le < NGUONG_THIEU_TINH].index)
-    mr["tinh_nhap_day_du"] = pd.array([int(t in du) if pd.notna(t) else 0 for t in tinh], dtype="Int64")
-    p(f"    Tiêu chí: tỉ lệ trống của thoi_tiet theo tỉnh < {NGUONG_THIEU_TINH:.0%} -> {len(du)}/{ti_le.size} tỉnh,"
-      f" {int(mr['tinh_nhap_day_du'].sum()):,d}/{len(mr):,d} bản ghi (cờ tinh_nhap_day_du)")
-    p(f"    Tỉnh nhập đủ: {', '.join(du)}")
-    p(f"    Tỉnh trống > 90%: {', '.join(sorted(ti_le[ti_le > 0.9].index))}")
-    p("  b) Ghi nhận cả vụ không có người chết (bảng lõi, cả 3 năm):")
-    ti_le_chet = pd.to_numeric(loi["co_nguoi_chet"]).astype(float).groupby(loi["tinh"]).mean()
-    nhe = sorted(ti_le_chet[ti_le_chet <= NGUONG_VU_NHE].index)
-    loi["tinh_ghi_ca_vu_nhe"] = pd.array([int(t in nhe) if pd.notna(t) else 0 for t in loi["tinh"]], dtype="Int64")
-    p(f"    Tiêu chí: tỉ lệ vụ có người chết của tỉnh <= {NGUONG_VU_NHE:.0%} -> {len(nhe)}/{ti_le_chet.size} tỉnh,"
-      f" {int(loi['tinh_ghi_ca_vu_nhe'].sum()):,d}/{len(loi):,d} vụ (cờ tinh_ghi_ca_vu_nhe)")
-    so_vu = loi["tinh"].value_counts()
-    for ng in (0.40, 0.60):
-        ds = ti_le_chet[ti_le_chet <= ng].index
-        p(f"    Độ nhạy: ngưỡng {ng:.0%} -> {len(ds)} tỉnh, {int(so_vu[ds].sum()):,d} vụ")
-    p(f"    Tỉnh: {', '.join(nhe)}")
-    chung = ti_le.index.intersection(ti_le_chet.index)
-    p(f"    Tương quan theo tỉnh giữa tỉ lệ trống thoi_tiet và tỉ lệ có người chết: r = "
-      f"{ti_le[chung].corr(ti_le_chet[chung]):.2f} -> hai cờ đo hai việc khác nhau (điền đủ ô / ghi đủ loại vụ)")
-    p("    Tỉnh có tỉ lệ chết rất cao nhiều khả năng chỉ ghi vụ nghiêm trọng. Dùng cờ này để chạy lại phân tích trên nhóm"
-      " tỉnh ghi nhận rộng hơn và so kết luận. Cờ suy ra từ nhãn nên KHÔNG dùng làm đặc trưng dự báo.")
-
-    p("\n[7] Ô trống")
+    p("\n[6] Ô trống")
     p("  a) Trống mang nghĩa 'không có' (giả định theo cách nhập liệu của nguồn):")
     trong = mr["so_bi_can"].isna() & (mr["so_bi_can_ngoai_lai"] == 0)
     mr.loc[trong, "so_bi_can"] = 0
@@ -416,27 +354,7 @@ def xu_ly_gia_tri(loi: pd.DataFrame, mr: pd.DataFrame) -> tuple[pd.DataFrame, pd
     return loi, mr
 
 
-# ---------------------------------------------------------------------------
-# 7. Vai trò cột, kiểm tra, lưu
-# ---------------------------------------------------------------------------
-def vai_tro(cot: str) -> str:
-    if cot in (*KHOA, "file_goc"):
-        return "khoá / truy vết"
-    if cot == "co_nguoi_chet":
-        return "nhãn"
-    if cot in RO_RI:
-        return "rò rỉ nhãn — không dùng làm đầu vào dự đoán"
-    if cot in SAU_DIEU_TRA:
-        return "biết sau điều tra — dùng cho mô tả / luật kết hợp, cân nhắc khi dự đoán"
-    if cot in CO_KIEM_TRA:
-        return "cờ kiểm tra / lọc"
-    if cot in VAN_BAN:
-        return "địa bàn chi tiết / văn bản — không dùng trực tiếp"
-    if cot in ("ngay", "gio", "loai_duong"):  # đã có đặc trưng nhóm A suy ra từ các cột này
-        return "thuộc tính gốc — đã có đặc trưng suy ra thay thế"
-    return "đặc trưng"
-
-
+# 7. Kiểm tra, lưu
 def main() -> None:
     p(f"[0] Đọc đầu vào: bảng thu_thap.bang_loi, thu_thap.bang_mo_rong trong {csdl.mo_ta()}")
     loi, mr = doc_bang("bang_loi"), doc_bang("bang_mo_rong")
@@ -452,30 +370,21 @@ def main() -> None:
     loi, mr = gop_trung_thuc_the(loi, mr)
     loi, mr = xu_ly_gia_tri(loi, mr)
 
-    p("\n[8] Kiểm tra toàn vẹn và lưu")
+    p("\n[7] Kiểm tra toàn vẹn và lưu")
     if loi.duplicated(subset=KHOA).any() or mr.duplicated(subset=KHOA).any():
         raise ValueError("Khoá (nguon, dong_goc) không còn duy nhất")
     mo_coi = mr[KHOA].merge(loi[KHOA], on=KHOA, how="left", indicator=True)["_merge"].ne("both").sum()
     if mo_coi:
         raise ValueError(f"{mo_coi} bản ghi bảng mở rộng không có trong bảng lõi")
-    p(f"    Khoá duy nhất ở cả hai bảng; mọi bản ghi bảng mở rộng đều có trong bảng lõi")
+    p("    Khoá duy nhất ở cả hai bảng; mọi bản ghi bảng mở rộng đều có trong bảng lõi")
     p(f"    tai_nan_loi_sach    : {len(loi):,d} dòng × {loi.shape[1]} cột (trước: {n_loi:,d} dòng)")
     p(f"    tai_nan_mo_rong_sach: {len(mr):,d} dòng × {mr.shape[1]} cột (trước: {n_mr:,d} dòng)")
     p(f"    Vụ có người chết: {int(loi['co_nguoi_chet'].sum()):,d}/{len(loi):,d} ({loi['co_nguoi_chet'].mean():.1%})")
 
-    tu_dien = pd.DataFrame(
-        [{"bang": ten, "ten_cot": c, "kieu": str(df[c].dtype), "vai_tro": vai_tro(c),
-          "ty_le_trong_%": round(df[c].isna().mean() * 100, 1), "so_gia_tri_khac_nhau": int(df[c].nunique())}
-         for ten, df in (("tai_nan_loi_sach", loi), ("tai_nan_mo_rong_sach", mr)) for c in df.columns])
-    for vt, sub in tu_dien.groupby("vai_tro", sort=False):
-        p(f"    [{vt}] {len(sub)} cột: {', '.join(sub['ten_cot'])}")
-
     luu_bang(loi, "tai_nan_loi_sach")
     luu_bang(mr, "tai_nan_mo_rong_sach")
-    tu_dien.to_csv(GOC / "tu_dien_sach.csv", index=False, encoding="utf-8-sig")
-    csdl.ghi(tu_dien, "tien_xu_ly", "tu_dien_sach")
     (GOC / "kiem_tra_tien_xu_ly.txt").write_text("\n".join(BC), encoding="utf-8")
-    for ten in ("tai_nan_loi_sach.csv", "tai_nan_mo_rong_sach.csv", "tu_dien_sach.csv", "kiem_tra_tien_xu_ly.txt"):
+    for ten in ("tai_nan_loi_sach.csv", "tai_nan_mo_rong_sach.csv", "kiem_tra_tien_xu_ly.txt"):
         log.info("    Đã lưu %s (%s byte)", ten, f"{(GOC / ten).stat().st_size:,d}")
 
 
