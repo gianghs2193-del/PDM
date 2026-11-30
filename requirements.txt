@@ -5,6 +5,7 @@ sqlalchemy
 psycopg[binary]
 gdown
 scikit-learn
+scipy
 joblib
 streamlit
 altair
