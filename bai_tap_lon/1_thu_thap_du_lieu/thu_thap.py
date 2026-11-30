@@ -1,26 +1,21 @@
-"""THU THẬP DỮ LIỆU — Tai nạn giao thông đường bộ Việt Nam (2020 – 8 tháng 2022)
+"""Thu thập dữ liệu: tai nạn giao thông đường bộ Việt Nam (2020 – 8 tháng 2022)
 
-Thực hiện các bước 4–7 của quy trình thu thập dữ liệu (bước 1–3 mô tả trong bao_cao_thu_thap.md):
+Thực hiện các bước 4–7 của quy trình thu thập dữ liệu:
     4. Thu thập   : tải 3 file Excel từ Google Drive (nếu chưa có), đọc tiêu đề 2 dòng
     5. Tích hợp    : đưa 3 năm về cùng 1 lược đồ cột, ghi nguồn gốc từng bản ghi
     6. Kiểm tra    : số bản ghi, kiểu dữ liệu, dữ liệu thiếu, trùng lặp, tính hợp lệ
-    7. Lưu trữ     : CSV + Parquet + từ điển dữ liệu + báo cáo kiểm tra
+    7. Lưu trữ     : PostgreSQL (schema thu_thap) + CSV + từ điển dữ liệu + báo cáo kiểm tra
                      - du_lieu_tich_hop : bảng phẳng 1 dòng = 1 vụ, đủ mọi thuộc tính
-                     - bang_loi         : thuộc tính có ở CẢ 3 nguồn (mọi bản ghi)
+                     - bang_loi         : thuộc tính có ở cả 3 nguồn (mọi bản ghi)
                      - bang_mo_rong     : thuộc tính chỉ có ở 2020–2021, nối với bang_loi qua (nguon, dong_goc)
 
 Khi chạy, script in ra màn hình từng thao tác (mã băm file gốc, đọc / đổi tên / chọn cột / ép kiểu kèm
-số giá trị bị ảnh hưởng, kết quả kiểm tra, file đã lưu, thời gian chạy, lỗi nếu có). Không ghi file nhật ký.
+số giá trị bị ảnh hưởng, kết quả kiểm tra, file đã lưu, thời gian chạy, lỗi nếu có).
 
-Ở bước này CHƯA làm sạch: không xoá, không điền giá trị thiếu, không gộp nhãn.
-Bản ghi nghi vấn chỉ được ĐÁNH DẤU để bước tiền xử lý quyết định.
-Riêng bang_loi có thêm các ĐẶC TRƯNG SUY RA (nhóm A: giờ, khung giờ, thứ, tháng, vùng, mùa, dịp Tết,
-giãn cách COVID, cấp đường, khu vực, có người chết). Đây là cột THÊM, các cột gốc giữ nguyên giá trị.
-
-Chạy (từ thư mục D:/PDM):
-       python -m venv .venv
-       .venv/Scripts/python -m pip install -r requirements.txt   # pandas openpyxl gdown sqlalchemy psycopg
-       .venv/Scripts/python bai_tap_lon/1_thu_thap_du_lieu/thu_thap.py
+Ở bước này chưa làm sạch: không xoá, không điền giá trị thiếu, không gộp nhãn.
+Bản ghi nghi vấn chỉ được đánh dấu để bước tiền xử lý quyết định.
+Riêng bang_loi có thêm các đặc trưng suy ra (nhóm A: giờ, khung giờ, thứ, tháng, vùng, mùa, dịp Tết,
+giãn cách COVID, cấp đường, khu vực, có người chết). Đây là cột thêm, các cột gốc giữ nguyên giá trị.
 """
 from __future__ import annotations
 
@@ -35,10 +30,10 @@ from pathlib import Path
 import pandas as pd
 
 GOC = Path(__file__).resolve().parent
-sys.path.insert(0, str(GOC.parent))  # để import csdl.py (bai_tap_lon/) — đọc/ghi bảng trong PostgreSQL
+sys.path.insert(0, str(GOC.parent))
 import csdl  # noqa: E402
 log = logging.getLogger("thu_thap")
-THU_MUC_GOC = GOC.parent.parent / "data_drive"  # D:\PDM\data_drive — nơi lưu file Excel gốc
+THU_MUC_GOC = GOC.parent.parent / "data_drive"  # nơi lưu file Excel gốc
 DRIVE_URL = "https://drive.google.com/drive/folders/1V--WoKpABVX5qaAwLwhHRF_dTOqM-1LI"
 NGUON = [  # (mã nguồn, tên file, ngày bắt đầu kỳ, ngày kết thúc kỳ)
     ("2020", "bcthdb_thong_tin_tong_hop(2020).xlsx", "2019-12-15", "2020-12-14"),
@@ -46,11 +41,9 @@ NGUON = [  # (mã nguồn, tên file, ngày bắt đầu kỳ, ngày kết thúc
     ("8T2022", "bcthdb_thong_tin_tong_hop(8T2022).xlsx", "2021-12-15", "2022-08-14"),
 ]
 
-# ---------------------------------------------------------------------------
-# BƯỚC 3 — Thuộc tính cần thu thập: (tên cột gốc, tên mới, nhóm, kiểu, mô tả)
+# Bước 3. Thuộc tính cần thu thập: (tên cột gốc, tên mới, nhóm, kiểu, mô tả)
 # Không thu thập: STT, thông tin cá nhân (họ tên, ngày sinh, địa chỉ, SĐT, biển số,
 # chủ phương tiện), mô tả tự do, đơn vị hành chính tiếp nhận báo cáo, bảo hiểm.
-# ---------------------------------------------------------------------------
 _PT = [(f"Phương tiện liên quan - PT{i} | {g}", f"pt{i}_{m}", "Phương tiện", k, f"PT{i}: {d}")
        for i in range(1, 6) for g, m, k, d in [
            ("Nhóm PT", "nhom", "phân loại", "nhóm phương tiện"),
@@ -76,7 +69,7 @@ THUOC_TINH = [
     ("Số người chết và bị thương | Số người thương nhẹ", "so_thuong_nhe", "Hậu quả", "số nguyên",
      "Số người bị thương nhẹ"),
     ("Thiệt hại ước tính | Bằng số", "thiet_hai", "Hậu quả", "số thực",
-     "Thiệt hại tài sản ước tính (triệu đồng — cột 'Bằng chữ' ghi 'Bốn triệu đồng chẵn' ứng với 4)"),
+     "Thiệt hại tài sản ước tính (triệu đồng; cột 'Bằng chữ' ghi 'Bốn triệu đồng chẵn' ứng với 4)"),
     ("Phân loại tai nạn", "phan_loai", "Hậu quả", "phân loại có thứ tự", "Mức độ: Va chạm GT → Đặc biệt nghiêm trọng"),
     *_PT,
     ("Tình trạng thời tiết", "thoi_tiet", "Môi trường", "phân loại", "Thời tiết / ánh sáng"),
@@ -103,11 +96,8 @@ THUOC_TINH = [
 SO_NGUYEN = [t[1] for t in THUOC_TINH if t[3] in ("số nguyên", "số thực", "nhị phân 0/1")]
 
 
-# ---------------------------------------------------------------------------
-# Báo cáo thao tác (chỉ in ra màn hình)
-# ---------------------------------------------------------------------------
 def cai_dat_nhat_ky() -> None:
-    """In từng thao tác ra màn hình; không ghi file nhật ký vào dự án."""
+    """In từng thao tác ra màn hình."""
     if log.handlers:
         return
     log.setLevel(logging.INFO)
@@ -129,9 +119,7 @@ def ghi_file_da_luu(path: Path) -> None:
     log.info("    Đã lưu %s (%s byte)", path.name, f"{path.stat().st_size:,d}")
 
 
-# ---------------------------------------------------------------------------
-# BƯỚC 4 — Thu thập
-# ---------------------------------------------------------------------------
+# Bước 4. Thu thập
 def tai_du_lieu() -> None:
     thieu = [f for _, f, _, _ in NGUON if not (THU_MUC_GOC / f).exists()]
     if thieu:
@@ -194,9 +182,7 @@ def doc_sheet(path: Path, sheet: str = "DSTN") -> pd.DataFrame:
     return df
 
 
-# ---------------------------------------------------------------------------
-# BƯỚC 5 — Tích hợp
-# ---------------------------------------------------------------------------
+# Bước 5. Tích hợp
 def chuan_lucdo(df: pd.DataFrame, ma: str, ten_file: str) -> pd.DataFrame:
     """Chọn thuộc tính, đổi tên, đồng nhất kiểu. Cột không có ở nguồn này -> để trống (NA)."""
     can = {goc for goc, *_ in THUOC_TINH}
@@ -218,7 +204,7 @@ def chuan_lucdo(df: pd.DataFrame, ma: str, ten_file: str) -> pd.DataFrame:
             "    [%s] ngay: ép sang kiểu ngày (dd/mm/yyyy) %s giá trị, %d giá trị không đọc được -> NA", ma,
             f"{int(co):,d}", hong)
     truoc = out["gio"].astype("string")
-    out["gio"] = out["gio"].astype("string").str.strip().where(out["gio"].notna())
+    out["gio"] = truoc.str.strip().where(out["gio"].notna())
     log.info("    [%s] gio: giữ dạng chuỗi, cắt khoảng trắng thừa ở %d giá trị (chưa sửa định dạng)", ma,
              int((truoc != out["gio"]).fillna(False).sum()))
     mat = {}
@@ -257,18 +243,16 @@ def kiem_tra_tap_con(path: Path, tap_chinh: pd.DataFrame) -> list[str]:
         m = x[k].astype(str).merge(tap_chinh[k].astype(str).drop_duplicates(), how="left", indicator=True)
         khop = int((m["_merge"] == "both").sum())
         dong.append(f"  Sheet '{sh}': {len(x)} bản ghi, {khop} trùng với DSTN"
-                    f" -> {'tập con, KHÔNG lấy thêm' if khop == len(x) else 'CÓ bản ghi mới, cần xem lại'}")
+                    f" -> {'tập con, không lấy thêm' if khop == len(x) else 'có bản ghi mới, cần xem lại'}")
     return dong
 
 
-# ---------------------------------------------------------------------------
-# BƯỚC 6 — Kiểm tra & đánh giá
-# ---------------------------------------------------------------------------
+# Bước 6. Kiểm tra và đánh giá
 def kiem_tra(df: pd.DataFrame, cot_goc: dict[str, int], co_cot: dict[str, set[str]]) -> tuple[pd.DataFrame, list[str]]:
     bc = []
     p = bc.append
     p("\n[6.1] Số bản ghi theo nguồn")
-    for ma, s, e in [(m, s, e) for m, _, s, e in NGUON]:
+    for ma, _, s, e in NGUON:
         x = df[df["nguon"] == ma]
         p(f"  {ma:7s}: {len(x):6,d} bản ghi | {cot_goc[ma]} cột gốc | ngày {x['ngay'].min():%d/%m/%Y}"
           f" – {x['ngay'].max():%d/%m/%Y} (kỳ báo cáo {pd.Timestamp(s):%d/%m/%Y} – {pd.Timestamp(e):%d/%m/%Y})")
@@ -278,7 +262,7 @@ def kiem_tra(df: pd.DataFrame, cot_goc: dict[str, int], co_cot: dict[str, set[st
     for k, v in df.dtypes.astype(str).value_counts().items():
         p(f"  {k:15s}: {v} cột")
 
-    p("\n[6.3] Dữ liệu thiếu (% ô trống) — chỉ tính trên nguồn CÓ cột đó")
+    p("\n[6.3] Dữ liệu thiếu (% ô trống), chỉ tính trên nguồn có cột đó")
     thieu = pd.DataFrame({ma: df[df["nguon"] == ma].isna().mean() * 100 for ma, *_ in NGUON}).round(1)
     for ma in thieu.columns:  # cột không tồn tại ở nguồn đó -> không tính là "thiếu"
         thieu.loc[~thieu.index.isin(co_cot[ma] | {"nguon", "file_goc", "dong_goc"}), ma] = None
@@ -344,9 +328,7 @@ def kiem_tra(df: pd.DataFrame, cot_goc: dict[str, int], co_cot: dict[str, set[st
     return co.astype(int), bc
 
 
-# ---------------------------------------------------------------------------
-# BƯỚC 7 — Lược đồ hai tầng: bảng lõi (mọi nguồn) + bảng mở rộng (nguồn có đủ thuộc tính)
-# ---------------------------------------------------------------------------
+# Bước 7. Lược đồ hai tầng: bảng lõi (mọi nguồn) + bảng mở rộng (nguồn có đủ thuộc tính)
 KHOA = ["nguon", "dong_goc"]  # khoá chính của bang_loi, khoá ngoại của bang_mo_rong
 CO_LOI = ["co_trung_khoa", "co_ngay_loi", "co_gio_loi"]  # cờ chỉ dùng thuộc tính chung
 CO_MO_RONG = ["co_lech_thuong_vong"]  # cờ cần phân loại tai nạn / thương nặng, nhẹ
@@ -355,7 +337,7 @@ CO_MO_RONG = ["co_lech_thuong_vong"]  # cờ cần phân loại tai nạn / thư
 def tach_hai_tang(df: pd.DataFrame, co_cot: dict[str, set[str]]) -> tuple[pd.DataFrame, pd.DataFrame, list[str]]:
     """Tách bảng phẳng thành 2 bảng, không mất và không sửa giá trị nào.
 
-    bang_loi     : 1 dòng = 1 vụ, MỌI nguồn; chỉ gồm thuộc tính mà nguồn nào cũng có.
+    bang_loi     : 1 dòng = 1 vụ, mọi nguồn; chỉ gồm thuộc tính mà nguồn nào cũng có.
     bang_mo_rong : 1 dòng = 1 vụ của các nguồn có thuộc tính mở rộng; các thuộc tính còn lại.
     """
     chung = [t[1] for t in THUOC_TINH if all(t[1] in co_cot[m] for m, *_ in NGUON)]
@@ -387,9 +369,7 @@ def tach_hai_tang(df: pd.DataFrame, co_cot: dict[str, set[str]]) -> tuple[pd.Dat
     return loi, mo_rong, dong
 
 
-# ---------------------------------------------------------------------------
-# Đặc trưng suy ra nhóm A — chỉ dùng thuộc tính có ở cả 3 nguồn, thêm vào bang_loi
-# ---------------------------------------------------------------------------
+# Đặc trưng suy ra nhóm A: chỉ dùng thuộc tính có ở cả 3 nguồn, thêm vào bang_loi
 KHUNG_GIO = [0, 4, 6, 9, 16, 19, 22, 24]  # mốc giờ; khung [a, b)
 VUNG = {
     "Bắc": ["Hà Nội", "Hải Phòng", "Quảng Ninh", "Bắc Giang", "Bắc Kạn", "Bắc Ninh", "Cao Bằng", "Hà Giang",
@@ -420,7 +400,7 @@ DAC_TRUNG_A = [  # (tên cột, suy ra từ, quy tắc)
     ("dip_tet", "ngay", "Trong đợt nghỉ / Trước Tết 7 ngày / Sau Tết 7 ngày / Không; đợt nghỉ: 23–29/01/2020,"
                         " 10–16/02/2021, 29/01–06/02/2022"),
     ("giai_doan_covid", "ngay", "Giãn cách 04/2020 (01–22/04/2020) / Giãn cách 07-09/2021 (19/07–30/09/2021)"
-                                " / Không — mốc cấp quốc gia, xấp xỉ"),
+                                " / Không; mốc cấp quốc gia, xấp xỉ"),
     ("cap_duong", "loai_duong", "phần trước ' - ': Cao tốc, Quốc lộ, Đường tỉnh, Đường huyện, Đường xã, Khác"),
     ("khu_vuc", "loai_duong", "phần sau ' - ': Nội thị / Nông thôn; trống nếu nguồn không ghi"),
     ("co_nguoi_chet", "so_chet", "1 nếu so_chet > 0"),
@@ -480,10 +460,9 @@ def rut_dac_trung_chung(loi: pd.DataFrame) -> tuple[pd.DataFrame, list[str]]:
 
 def luu_bang(df: pd.DataFrame, ten: str) -> None:
     df.to_csv(GOC / f"{ten}.csv", index=False, encoding="utf-8-sig")
-    csdl.ghi(df, "thu_thap", ten)                      # PostgreSQL: thu_thap.<ten>
+    csdl.ghi(df, "thu_thap", ten)
 
 
-# ---------------------------------------------------------------------------
 def main() -> None:
     bc = ["BÁO CÁO KIỂM TRA DỮ LIỆU THU THẬP", "=" * 70]
     log.info("[4] Thu thập ...")
@@ -544,7 +523,7 @@ def main() -> None:
     tu_dien = pd.DataFrame(THUOC_TINH, columns=["ten_cot_goc", "ten_cot", "nhom", "kieu", "mo_ta"])
     nguon_co = {c: [m for m, *_ in NGUON if c in co_cot[m]] for c in tu_dien["ten_cot"]}
     tu_dien["co_o_nguon"] = tu_dien["ten_cot"].map(lambda c: ", ".join(nguon_co[c]))
-    # Như bước 6.3: chỉ tính thiếu trên các nguồn CÓ cột đó (2022 không có cột -> không tính là thiếu)
+    # Như bước 6.3: chỉ tính thiếu trên các nguồn có cột đó (2022 không có cột -> không tính là thiếu)
     tu_dien["ty_le_thieu_%"] = tu_dien["ten_cot"].map(
         lambda c: round(df.loc[df["nguon"].isin(nguon_co[c]), c].isna().mean() * 100, 1))
     tu_dien["bang"] = tu_dien["ten_cot"].map(lambda c: "bang_loi" if c in loi.columns else "bang_mo_rong")
@@ -554,7 +533,7 @@ def main() -> None:
               f" ({df.shape[0]:,d} dòng × {df.shape[1]} cột)")
     bc.append("[7] Lược đồ hai tầng (bang_loi + bang_mo_rong, mỗi bảng có file .csv và bảng thu_thap.<tên> trong CSDL):")
     bc += dong_tach
-    bc.append("[7] Đặc trưng suy ra (nhóm A — chỉ từ thuộc tính có ở cả 3 nguồn):")
+    bc.append("[7] Đặc trưng suy ra (nhóm A, chỉ từ thuộc tính có ở cả 3 nguồn):")
     bc += dong_dt
     (GOC / "kiem_tra.txt").write_text("\n".join(bc), encoding="utf-8")
     log.info("    Dữ liệu tích hợp: %s dòng × %d cột (CSV UTF-8 có BOM + PostgreSQL); từ điển: %d thuộc tính",

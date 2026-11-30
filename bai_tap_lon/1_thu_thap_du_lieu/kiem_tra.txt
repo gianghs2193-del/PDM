@@ -2,8 +2,8 @@ BÁO CÁO KIỂM TRA DỮ LIỆU THU THẬP
 ======================================================================
 [4] Đọc bcthdb_thong_tin_tong_hop(2020).xlsx: sheet DSTN, 14,276 dòng × 138 cột
 [4] Đọc bcthdb_thong_tin_tong_hop(2021).xlsx: sheet DSTN, 11,408 dòng × 138 cột
-  Sheet 'TPHCM': 1766 bản ghi, 1766 trùng với DSTN -> tập con, KHÔNG lấy thêm
-  Sheet 'QL1': 163 bản ghi, 163 trùng với DSTN -> tập con, KHÔNG lấy thêm
+  Sheet 'TPHCM': 1766 bản ghi, 1766 trùng với DSTN -> tập con, không lấy thêm
+  Sheet 'QL1': 163 bản ghi, 163 trùng với DSTN -> tập con, không lấy thêm
 [4] Đọc bcthdb_thong_tin_tong_hop(8T2022).xlsx: sheet DSTN, 7,402 dòng × 12 cột
 [5] Tích hợp: 55 thuộc tính chung + 3 cột truy vết (nguon, file_goc, dong_goc) -> 33,086 bản ghi
     2020: có 55/55 thuộc tính
@@ -23,7 +23,7 @@ BÁO CÁO KIỂM TRA DỮ LIỆU THU THẬP
   str            : 2 cột
   datetime64[us] : 1 cột
 
-[6.3] Dữ liệu thiếu (% ô trống) — chỉ tính trên nguồn CÓ cột đó
+[6.3] Dữ liệu thiếu (% ô trống), chỉ tính trên nguồn có cột đó
   thuộc tính               2020    2021  8T2022   ('–' = nguồn không có cột này)
   ngay                     0.0%   0.0%   0.0%
   gio                      0.3%   0.1%   0.4%
@@ -111,7 +111,7 @@ BÁO CÁO KIỂM TRA DỮ LIỆU THU THẬP
                   thuộc tính: ngay, gio, tinh, huyen, xa, loai_duong, ten_duong, km, dia_diem, so_chet, so_bi_thuong
     bang_mo_rong: 25,684 dòng × 47 cột = 2 cột khoá + 44 thuộc tính + 1 cờ | nguồn: 2020, 2021
     Khoá nối (nguon, dong_goc): duy nhất trên 33,086 bản ghi; nối 2 bảng tái tạo đúng bảng phẳng 33,086 × 62
-[7] Đặc trưng suy ra (nhóm A — chỉ từ thuộc tính có ở cả 3 nguồn):
+[7] Đặc trưng suy ra (nhóm A, chỉ từ thuộc tính có ở cả 3 nguồn):
     Thêm 12 đặc trưng suy ra vào bang_loi -> 33,086 dòng × 29 cột (cột gốc giữ nguyên):
     - gio_so (từ gio): giờ trong ngày 0–23 = số đứng trước dấu ':' đầu tiên; trống nếu gio trống
         phân bố: 0=929; 1=621; 2=439; 3=395; 4=507; 5=766; 6=963; 7=1,053; 8=1,018; 9=1,064; 10=1,125; 11=1,235; 12=1,069; 13=1,372; 14=1,676; 15=1,814; 16=1,817; 17=1,710; 18=2,267; 19=2,446; 20=2,556; 21=2,486; 22=2,108; 23=1,578; (trống)=72
@@ -129,7 +129,7 @@ BÁO CÁO KIỂM TRA DỮ LIỆU THU THẬP
         phân bố: Mùa khô=17,771; Mùa mưa=15,314; (trống)=1
     - dip_tet (từ ngay): Trong đợt nghỉ / Trước Tết 7 ngày / Sau Tết 7 ngày / Không; đợt nghỉ: 23–29/01/2020, 10–16/02/2021, 29/01–06/02/2022
         phân bố: Không=31,056; Sau Tết 7 ngày=542; Trong đợt nghỉ=782; Trước Tết 7 ngày=706
-    - giai_doan_covid (từ ngay): Giãn cách 04/2020 (01–22/04/2020) / Giãn cách 07-09/2021 (19/07–30/09/2021) / Không — mốc cấp quốc gia, xấp xỉ
+    - giai_doan_covid (từ ngay): Giãn cách 04/2020 (01–22/04/2020) / Giãn cách 07-09/2021 (19/07–30/09/2021) / Không; mốc cấp quốc gia, xấp xỉ
         phân bố: Giãn cách 04/2020=622; Giãn cách 07-09/2021=1,291; Không=31,173
     - cap_duong (từ loai_duong): phần trước ' - ': Cao tốc, Quốc lộ, Đường tỉnh, Đường huyện, Đường xã, Khác
         phân bố: Cao tốc=491; Khác=582; Quốc lộ=11,735; Đường huyện=7,517; Đường tỉnh=6,201; Đường xã=2,450; (trống)=4,110

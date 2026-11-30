@@ -12,7 +12,7 @@ Số người chết và bị thương | Số người chết,so_chet,Hậu qu�
 Số người chết và bị thương | Số người bị thương,so_bi_thuong,Hậu quả,số nguyên,Tổng số người bị thương,"2020, 2021, 8T2022",0.0,bang_loi
 Số người chết và bị thương | Số người thương nặng,so_thuong_nang,Hậu quả,số nguyên,Số người bị thương nặng,"2020, 2021",0.0,bang_mo_rong
 Số người chết và bị thương | Số người thương nhẹ,so_thuong_nhe,Hậu quả,số nguyên,Số người bị thương nhẹ,"2020, 2021",0.0,bang_mo_rong
-Thiệt hại ước tính | Bằng số,thiet_hai,Hậu quả,số thực,Thiệt hại tài sản ước tính (triệu đồng — cột 'Bằng chữ' ghi 'Bốn triệu đồng chẵn' ứng với 4),"2020, 2021",0.0,bang_mo_rong
+Thiệt hại ước tính | Bằng số,thiet_hai,Hậu quả,số thực,Thiệt hại tài sản ước tính (triệu đồng; cột 'Bằng chữ' ghi 'Bốn triệu đồng chẵn' ứng với 4),"2020, 2021",0.0,bang_mo_rong
 Phân loại tai nạn,phan_loai,Hậu quả,phân loại có thứ tự,Mức độ: Va chạm GT → Đặc biệt nghiêm trọng,"2020, 2021",0.0,bang_mo_rong
 Phương tiện liên quan - PT1 | Nhóm PT,pt1_nhom,Phương tiện,phân loại,PT1: nhóm phương tiện,"2020, 2021",5.9,bang_mo_rong
 Phương tiện liên quan - PT1 | Phương tiện,pt1_loai,Phương tiện,phân loại,PT1: loại phương tiện chi tiết,"2020, 2021",7.9,bang_mo_rong
