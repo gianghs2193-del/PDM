@@ -2,24 +2,23 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 
-from du_lieu import NGUON, doc_du_lieu
+from du_lieu import NGUON, doc_du_lieu, so
 
 df = doc_du_lieu()
 
 st.title(":material/bar_chart: Khám phá nhanh")
-st.caption("Thống kê mô tả trên dữ liệu thô (chưa làm sạch), để kiểm tra các nhận định trong báo cáo thu thập.")
+st.caption("Thống kê mô tả trên dữ liệu thô (chưa làm sạch).")
 
 chon = st.pills("Nguồn", NGUON, selection_mode="multi", default=NGUON)
 x = df[df["nguon"].isin(chon)] if chon else df
 co_dk = x[x["nguon"] != "8T2022"]  # thuộc tính điều kiện chỉ có ở 2020–2021
 
 with st.container(horizontal=True):
-    st.metric("Số vụ", f"{len(x):,}".replace(",", "."), border=True)
-    st.metric("Người chết", f"{int(x['so_chet'].sum()):,}".replace(",", "."), border=True)
-    st.metric("Vụ có người chết", f"{(x['so_chet'] > 0).mean():.1%}".replace(".", ","), border=True)
-    st.metric("Chết / vụ", f"{x['so_chet'].mean():.2f}".replace(".", ","), border=True)
+    st.metric("Số vụ", so(len(x)), border=True)
+    st.metric("Người chết", so(x["so_chet"].sum()), border=True)
+    st.metric("Vụ có người chết", f"{so((x['so_chet'] > 0).mean() * 100, 1)}%", border=True)
+    st.metric("Chết / vụ", so(x["so_chet"].mean(), 2), border=True)
 
-# --- Theo tháng ---
 with st.container(border=True):
     st.subheader("Số vụ theo tháng")
     thang = x.groupby("thang").agg(vu=("ngay", "size"), chet=("so_chet", "sum")).reset_index()
@@ -70,7 +69,6 @@ with phai, st.container(border=True, height="stretch"):
     )
     st.caption("Gộp hậu tố \"Nội thị / Nông thôn\". Trống ~12% loại đường.")
 
-# --- Theo tỉnh ---
 with st.container(border=True):
     st.subheader("Theo tỉnh/thành")
     c1, c2 = st.columns([2, 1], vertical_alignment="bottom")
@@ -96,7 +94,6 @@ with st.container(border=True):
     st.caption("TP.HCM có nhiều vụ nhất nhưng 71% là va chạm nhẹ (chung cả nước 39%): mức độ báo cáo khác nhau "
                "giữa các địa phương, cần thận trọng khi so sánh.")
 
-# --- Điều kiện (2020–2021) ---
 st.subheader("Điều kiện xảy ra tai nạn (2020–2021)")
 if co_dk.empty:
     st.info("File 2022 không có các thuộc tính điều kiện. Chọn thêm nguồn 2020 hoặc 2021.")
@@ -120,6 +117,6 @@ else:
             alt=f"Số vụ tai nạn theo {ten.lower()}, tô màu theo tỉ lệ có người chết",
         )
         if c == "phan_loai":
-            st.caption("Phân loại tai nạn suy ra từ thương vong: không dùng làm đầu vào dự đoán (rò rỉ nhãn).")
+            st.caption("Phân loại tai nạn suy ra từ thương vong; nhãn tuyến dùng số chết, bị thương chứ không dùng cột này.")
         elif c == "thoi_tiet":
-            st.caption("Thuộc tính này trộn ánh sáng (\"Đêm tối\") với thời tiết; bước tiền xử lý sẽ tách ra.")
+            st.caption("Thuộc tính này trộn ánh sáng (\"Đêm tối\") với thời tiết; không dùng cho bài toán tuyến.")

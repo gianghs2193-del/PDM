@@ -2,7 +2,7 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 
-from du_lieu import COT_CO, doc_du_lieu, doc_kiem_tra, ty_le_thieu
+from du_lieu import COT_CO, doc_du_lieu, doc_kiem_tra, so, ty_le_thieu
 
 df = doc_du_lieu()
 thieu = ty_le_thieu()
@@ -18,7 +18,7 @@ with st.container(horizontal=True):
     st.metric("Giờ sai định dạng", int(df["co_gio_loi"].sum()), border=True, help="Ví dụ 18:0000 thay vì 18:00:00")
     st.metric("Lệch thương vong", int(df["co_lech_thuong_vong"].sum()), border=True)
     st.metric("Ngày lỗi", int(df["co_ngay_loi"].sum()), border=True)
-    st.metric("Có ít nhất 1 cờ", f"{int(co_bat_ky.sum())} ({co_bat_ky.mean():.1%})".replace(".", ","), border=True)
+    st.metric("Có ít nhất 1 cờ", f"{so(co_bat_ky.sum())} ({so(co_bat_ky.mean() * 100, 1)}%)", border=True)
 
 st.subheader("Dữ liệu thiếu")
 st.caption("Tỉ lệ ô trống chỉ tính trên nguồn **có** cột đó. File 2022 không có cột thì không tính là thiếu.")
@@ -60,7 +60,7 @@ with trai:
     hop_le = pd.DataFrame(
         [
             ("Thiếu / sai định dạng ngày", int(df["ngay"].isna().sum())),
-            ("Ngày nằm ngoài kỳ báo cáo", int(df["co_ngay_loi"].sum())),
+            ("Ngày nằm ngoài kỳ báo cáo", int((df["co_ngay_loi"].astype(bool) & df["ngay"].notna()).sum())),
             ("Giờ sai định dạng", int(df["co_gio_loi"].sum())),
             ("Bị thương ≠ thương nặng + thương nhẹ",
              int((df["so_thuong_nang"].notna() & df["so_thuong_nhe"].notna()

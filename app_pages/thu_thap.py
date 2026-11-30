@@ -8,16 +8,16 @@ td = doc_tu_dien()
 
 st.title(":material/download: Thu thập & tích hợp")
 st.markdown("Quy trình 7 bước. Bước 4–7 được tự động hoá bằng script `thu_thap.py` "
-            "(pandas, openpyxl, gdown, pyarrow); chạy lại sẽ cho cùng kết quả.")
+            "(pandas, openpyxl, gdown); chạy lại sẽ cho cùng kết quả.")
 
 BUOC = [
-    (":material/help:", "1. Xác định bài toán", "4 câu hỏi phân tích; cần dữ liệu mức từng vụ."),
+    (":material/help:", "1. Xác định bài toán", "3 câu hỏi phân tích; cần dữ liệu mức từng vụ."),
     (":material/source:", "2. Chọn nguồn", "3 file Excel báo cáo TNGT của CSGT trên Google Drive."),
     (":material/checklist:", "3. Chọn thuộc tính", "55/138 cột, chia 10 nhóm; bỏ thông tin cá nhân."),
     (":material/cloud_download:", "4. Thu thập", "Tải bằng gdown, đọc tiêu đề 2 tầng, sửa lỗi file gốc."),
     (":material/merge:", "5. Tích hợp", "Đưa 3 năm về 1 lược đồ, đổi tên, đồng nhất kiểu, ghi nguồn gốc."),
     (":material/fact_check:", "6. Kiểm tra", "Thiếu, trùng, hợp lệ, đối chiếu; chỉ đánh dấu, không xoá."),
-    (":material/save:", "7. Lưu trữ", "CSV + Parquet + từ điển dữ liệu + báo cáo kiểm tra."),
+    (":material/save:", "7. Lưu trữ", "PostgreSQL kèm CSV, từ điển dữ liệu, báo cáo kiểm tra."),
 ]
 with st.grid(4, gap="small"):
     for icon, ten, mo_ta in BUOC:
@@ -50,8 +50,8 @@ with phai:
         )
     st.warning(
         "*Phân loại tai nạn* được suy ra từ số người chết và bị thương. "
-        "Không dùng làm đầu vào khi dự đoán vụ có người chết.",
-        title="Rò rỉ nhãn",
+        "Nhãn tuyến tính trực tiếp từ hai cột số này, không dùng cột phân loại.",
+        title="Cột phân loại",
         icon=":material/warning:",
     )
 

@@ -1,21 +1,21 @@
 import pandas as pd
 import streamlit as st
 
-from du_lieu import doc_du_lieu
+from du_lieu import doc_du_lieu, so
 
 df = doc_du_lieu()
 
 st.title(":material/traffic: Tai nạn giao thông đường bộ Việt Nam")
 st.markdown(
     "Dự án khai phá dữ liệu trên **33 nghìn vụ tai nạn** được ghi nhận từ 15/12/2019 đến 14/08/2022. "
-    "Mục tiêu là tìm hiểu tai nạn thường xảy ra ở đâu, khi nào, trong điều kiện nào, "
-    "và yếu tố nào làm một vụ tai nạn dễ có người chết hơn."
+    "Mục tiêu là xếp các tuyến đường (tỉnh × tên đường) vào ba mức Ít nguy hiểm / Trung bình / Nguy hiểm "
+    "bằng phân cụm K-Means trên số nạn nhân mỗi tháng."
 )
 
 with st.container(horizontal=True):
-    st.metric("Số vụ tai nạn", f"{len(df):,}".replace(",", "."), border=True)
-    st.metric("Người chết", f"{int(df['so_chet'].sum()):,}".replace(",", "."), border=True)
-    st.metric("Người bị thương", f"{int(df['so_bi_thuong'].sum()):,}".replace(",", "."), border=True)
+    st.metric("Số vụ tai nạn", so(len(df)), border=True)
+    st.metric("Người chết", so(df["so_chet"].sum()), border=True)
+    st.metric("Người bị thương", so(df["so_bi_thuong"].sum()), border=True)
     st.metric("Tỉnh/thành", df["tinh"].nunique(), border=True)
     st.metric("Thuộc tính thu thập", 55, border=True)
 
@@ -27,33 +27,30 @@ with trai:
         pd.DataFrame(
             {
                 "Câu hỏi": [
-                    "Tai nạn phân bố thế nào theo thời gian, địa bàn, loại đường, phương tiện?",
-                    "Có dự đoán được một vụ tai nạn có người chết hay không?",
-                    "Tổ hợp điều kiện nào thường đi kèm vụ có người chết?",
-                    "Các tỉnh/thành có chia được thành nhóm có đặc điểm giống nhau?",
+                    "Tai nạn phân bố thế nào theo thời gian, địa bàn, loại đường?",
+                    "Tuyến đường nào nguy hiểm, ở mức nào?",
+                    "Mức nguy hiểm của tuyến có giữ nguyên qua các năm?",
                 ],
-                "Kỹ thuật dự kiến": ["Thống kê mô tả, trực quan hoá", "Phân lớp", "Luật kết hợp", "Phân cụm"],
+                "Kỹ thuật": ["Thống kê mô tả, trực quan hoá", "Phân cụm K-Means (k = 3)",
+                             "So sánh nhãn theo năm (Cohen's kappa)"],
             },
-            index=range(1, 5),
+            index=range(1, 4),
         ),
-        alt="Bốn câu hỏi phân tích và kỹ thuật khai phá dự kiến",
+        alt="Ba câu hỏi phân tích và kỹ thuật khai phá",
     )
 
 with phai:
     st.subheader("Tiến độ")
     with st.container(border=True):
-        for ten, mo_ta, xong in [
-            ("Bước 1 · Thu thập dữ liệu", "Tải, đọc, tích hợp 3 file Excel; kiểm tra chất lượng; lưu trữ", True),
-            ("Bước 2 · Tiền xử lý", "Làm sạch, xử lý thiếu và ngoại lai, chuẩn hoá nhãn", False),
-            ("Bước 3 · Khai phá", "Phân lớp, luật kết hợp, phân cụm", False),
-            ("Bước 4 · Đánh giá & báo cáo", "Đánh giá mô hình, rút ra kết luận", False),
+        for ten, mo_ta in [
+            ("Bước 1 · Thu thập dữ liệu", "Tải, đọc, tích hợp 3 file Excel; kiểm tra chất lượng; lưu trữ"),
+            ("Bước 2 · Tiền xử lý", "Trùng lặp, thiếu, chuẩn hoá tên tuyến, giá trị bất thường, định dạng"),
+            ("Bước 3 · Xử lý dữ liệu", "Gộp vụ thành tuyến, thống kê, EDA, tạo đặc trưng nạn nhân/tháng"),
+            ("Bước 4 · Mô hình", "K-Means k = 3: chọn K, huấn luyện, đánh giá, gán nhãn tuyến"),
         ]:
             with st.container(horizontal=True, vertical_alignment="center"):
                 st.markdown(f"**{ten}**")
-                if xong:
-                    st.badge("Hoàn thành", icon=":material/check:", color="green")
-                else:
-                    st.badge("Chưa làm", icon=":material/schedule:", color="gray")
+                st.badge("Hoàn thành", icon=":material/check:", color="green")
             st.caption(mo_ta)
 
 st.subheader("Nguồn dữ liệu")

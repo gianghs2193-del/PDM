@@ -1,6 +1,6 @@
 import streamlit as st
 
-from du_lieu import NGUON, csv_du_lieu, doc_du_lieu, doc_file, doc_tu_dien
+from du_lieu import COT_CO, NGUON, csv_du_lieu, doc_du_lieu, doc_file, doc_tu_dien, so
 
 td = doc_tu_dien()
 df = doc_du_lieu()
@@ -46,8 +46,8 @@ with c2:
     chi_co = st.toggle("Chỉ bản ghi bị gắn cờ nghi vấn")
 x = df[df["nguon"] == nguon] if nguon else df
 if chi_co:
-    x = x[x[["co_trung_khoa", "co_ngay_loi", "co_gio_loi", "co_lech_thuong_vong"]].any(axis=1)]
-st.caption(f"{len(x):,} bản ghi".replace(",", "."))
+    x = x[x[COT_CO].any(axis=1)]
+st.caption(f"{so(len(x))} bản ghi")
 st.dataframe(
     x.drop(columns=["gio_so", "thang", "cap_duong"]).head(1000),
     hide_index=True,
