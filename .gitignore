@@ -1,0 +1,6 @@
+data_drive/
+.venv/
+__pycache__/
+*.pyc
+*.db
+.vscode/
