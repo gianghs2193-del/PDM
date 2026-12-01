@@ -1,4 +1,4 @@
-"""Tiền xử lý dữ liệu: tai nạn giao thông đường bộ Việt Nam (2020 – 8 tháng 2022)
+"""Tiền xử lý dữ liệu: tai nạn giao thông đường bộ Việt Nam (15/12/2019 – 14/08/2022)
 
 Đầu vào  : bảng thu_thap.bang_loi, thu_thap.bang_mo_rong (PostgreSQL) của bước 1 (bai_tap_lon/1_thu_thap_du_lieu), không ghi đè bảng gốc.
 Đầu ra   : tai_nan_loi_sach      (mọi nguồn, 1 dòng = 1 vụ)
@@ -92,7 +92,7 @@ def xoa_trung_hoan_toan(loi: pd.DataFrame, mr: pd.DataFrame) -> tuple[pd.DataFra
     noi_dung = [c for c in day_du.columns if c not in (*KHOA, "file_goc") and not c.startswith("co_")]
     trung = day_du.duplicated(subset=noi_dung, keep="first")
     xoa = day_du.loc[trung, KHOA]
-    p(f"    So trên {len(noi_dung)} cột nội dung (bỏ khoá, tên file, cờ): {int(trung.sum())} bản lặp -> XOÁ, giữ bản đầu")
+    p(f"    So trên {len(noi_dung)} cột nội dung (bỏ khoá, tên file, cờ): {int(trung.sum())} bản lặp -> xoá, giữ bản đầu")
     for ma, dong in xoa.itertuples(index=False):
         p(f"      xoá: nguồn {ma}, dòng Excel {dong}")
     khoa_xoa = set(map(tuple, xoa.to_numpy()))
@@ -159,8 +159,6 @@ def xu_ly_thoi_gian(loi: pd.DataFrame) -> pd.DataFrame:
 _THANH = {"oa": "àáảãạ", "oe": "èéẻẽẹ", "uy": "ỳýỷỹỵ"}
 _DAU_DAU = {"oa": "òóỏõọ", "oe": "òóỏõọ", "uy": "ùúủũụ"}
 _DOI_THANH = {d + c[0][1]: c[0][0] + t for c in _THANH.items() for d, t in zip(_DAU_DAU[c[0]], c[1])}
-
-
 _SAI_DAU = re.compile(r"([òóỏõọ])([ae])(?=[a-zđ])|([ùúủũụ])(y)(?=[a-zđ])", re.I)
 
 
@@ -168,6 +166,7 @@ def sua_vi_tri_dau(gt):
     """Sửa dấu thanh đặt sai khi sau cụm 'oa', 'oe', 'uy' còn phụ âm: 'Hòang' -> 'Hoàng'."""
     if pd.isna(gt):
         return gt
+
     def doi(m):
         dau, sau = (m.group(1), m.group(2)) if m.group(1) else (m.group(3), m.group(4))
         bo = unicodedata.normalize("NFD", dau)                 # tách chữ gốc và dấu thanh
@@ -290,7 +289,7 @@ def gop_trung_thuc_the(loi: pd.DataFrame, mr: pd.DataFrame) -> tuple[pd.DataFram
       " một bản ghi bỏ trống ô bản kia có). Giữ bản ghi đầy đủ hơn.")
     khong_dia_diem = loi[["tinh", "huyen", "dia_diem"]].isna().all(axis=1)
     for ma, dong in loi.loc[khong_dia_diem, KHOA].itertuples(index=False):
-        p(f"  e) Không có thông tin địa điểm (tỉnh, huyện, địa điểm đều trống): nguồn {ma}, dòng Excel {dong} -> XOÁ"
+        p(f"  e) Không có thông tin địa điểm (tỉnh, huyện, địa điểm đều trống): nguồn {ma}, dòng Excel {dong} -> xoá"
           " (không gán được cho tỉnh nào, không kiểm chứng được)")
         xoa.append((ma, dong))
     khoa_xoa = set(xoa)
@@ -299,7 +298,9 @@ def gop_trung_thuc_the(loi: pd.DataFrame, mr: pd.DataFrame) -> tuple[pd.DataFram
     con = loi2[KHOA_THUC_THE].notna().all(axis=1) & loi2.duplicated(KHOA_THUC_THE, keep=False)
     if con.any():
         raise ValueError("Vẫn còn bản ghi trùng thực thể sau khi gộp")
-    loi2["co_trung_khoa"] = pd.array([0] * len(loi2), dtype="Int64")
+    # chỉ hạ cờ ở dòng đủ khoá thực thể (đã được xét gộp ở trên); dòng thiếu khoá giữ cờ cũ
+    du_khoa = loi2[KHOA_THUC_THE].notna().all(axis=1)
+    loi2["co_trung_khoa"] = loi2["co_trung_khoa"].where(~du_khoa, 0).astype("Int64")
     p(f"    Bảng lõi: {len(loi):,d} -> {len(loi2):,d} | bảng mở rộng: {len(mr):,d} -> {len(mr2):,d}"
       " | không còn bản ghi trùng thực thể (co_trung_khoa = 0)")
     return loi2, mr2
@@ -317,7 +318,7 @@ def xu_ly_gia_tri(loi: pd.DataFrame, mr: pd.DataFrame) -> tuple[pd.DataFrame, pd
         p(f"    {c:12s}: Q1 = {q1:g}, Q3 = {q3:g}, ngưỡng trên IQR = Q3 + 1,5×(Q3 − Q1) = {tren:g} -> {n_iqr:,d} giá trị"
           f" ({n_iqr / len(v):.1%}) | |z| > 3: {n_z:,d} giá trị | lớn nhất {v.max():,g}")
     p("    Không xoá theo IQR / z-score: đây là số đếm lệch phải (phần lớn bằng 0 hoặc 1), nên hai phương pháp đánh dấu"
-      " cả những vụ nhiều người chết có thật. Chỉ xử lý giá trị VÔ LÝ ở mục b.")
+      " cả những vụ nhiều người chết có thật. Chỉ xử lý giá trị vô lý ở mục b.")
     p("  b) Giá trị vô lý (nhập sai) -> để trống, gắn cờ:")
     ngoai = mr["thiet_hai"] > NGUONG_THIET_HAI
     for ma, dong, v in mr.loc[ngoai, [*KHOA, "thiet_hai"]].itertuples(index=False):
@@ -338,9 +339,8 @@ def xu_ly_gia_tri(loi: pd.DataFrame, mr: pd.DataFrame) -> tuple[pd.DataFrame, pd
     p("  a) Trống mang nghĩa 'không có' (giả định theo cách nhập liệu của nguồn):")
     trong = mr["so_bi_can"].isna() & (mr["so_bi_can_ngoai_lai"] == 0)
     mr.loc[trong, "so_bi_can"] = 0
-    p(f"    so_bi_can: {int(trong.sum()):,d} ô trống -> 0 (không có bị can); 3 ô ngoại lai giữ trống"
-      if int(mr["so_bi_can_ngoai_lai"].sum()) == 3 else
-      f"    so_bi_can: {int(trong.sum()):,d} ô trống -> 0 (không có bị can); ô ngoại lai giữ trống")
+    p(f"    so_bi_can: {int(trong.sum()):,d} ô trống -> 0 (không có bị can);"
+      f" {int(mr['so_bi_can_ngoai_lai'].sum())} ô ngoại lai giữ trống")
     n = int(mr["bo_tron"].isna().sum())
     mr["bo_tron"] = mr["bo_tron"].fillna("Không bỏ trốn")
     p(f"    bo_tron: {n:,d} ô trống -> 'Không bỏ trốn'")

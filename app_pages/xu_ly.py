@@ -1,6 +1,6 @@
 """Bước 3 – Xử lý dữ liệu: gộp vụ thành tuyến, chọn tuyến đủ dữ liệu, thống kê, EDA, đặc trưng.
 
-Đọc bảng tien_xu_ly.tuyen_nam (tuyến × năm báo cáo) do bai_tap_lon/2_tien_xu_ly/tuyen_duong.py ghi vào CSDL.
+Đọc bảng tien_xu_ly.tuyen_nam (tuyến × năm báo cáo) do bai_tap_lon/3_xu_ly_du_lieu/tuyen_duong.py ghi vào CSDL.
 """
 import sys
 from pathlib import Path
@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "bai_tap_lon"))
 import csdl  # noqa: E402
 from du_lieu import THANG, so, ten_dep  # noqa: E402
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "bai_tap_lon" / "3_mo_hinh_tuyen"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "bai_tap_lon" / "4_mo_hinh_tuyen"))
 from mo_hinh_tuyen import loai_tuyen  # noqa: E402
 
 
@@ -28,7 +28,7 @@ def doc_tuyen() -> pd.DataFrame | None:
 tn = doc_tuyen()
 st.title(":material/merge_type: Xử lý dữ liệu")
 if tn is None:
-    st.warning("Chưa có bảng tuyến. Chạy `bai_tap_lon/2_tien_xu_ly/tuyen_duong.py` trước rồi tải lại trang.")
+    st.warning("Chưa có bảng tuyến. Chạy `bai_tap_lon/3_xu_ly_du_lieu/tuyen_duong.py` trước rồi tải lại trang.")
     st.stop()
 st.caption(f"Gộp các vụ đã làm sạch thành tuyến (tỉnh × tên đường đã chuẩn hoá), giai đoạn 15/12/2019 – 14/08/2022 "
            f"({THANG} tháng). Chỉ gồm các vụ xác định được tuyến.")
@@ -42,7 +42,7 @@ tuyen["loai_tuyen"] = loai_tuyen(tuyen["ten_chuan"].astype(str))
 tuyen["tuyen"] = tuyen["ten_chuan"].map(ten_dep)
 
 nguong = st.sidebar.slider("Ngưỡng số vụ để giữ tuyến", 1, 30, 10,
-                           help="Bài làm dùng 10: tuyến ít vụ thì nạn nhân/tháng dao động mạnh do may rủi.")
+                           help="Bài làm dùng 10: tuyến ít vụ thì nạn nhân/tháng dao động mạnh do ngẫu nhiên.")
 chon = tuyen[tuyen["so_vu"] >= nguong]
 
 with st.container(horizontal=True):
@@ -67,8 +67,8 @@ with tab_ng:
         st.dataframe(bang, hide_index=True, width="stretch",
                      column_config={"so_vu": "Số vụ", "so_tuyen": "Số tuyến", "ti_le_vu": st.column_config.NumberColumn(
                          "% số vụ", format="percent"), "nhom": "Nhóm"})
-        st.caption(f"{(tuyen['so_vu'] == 1).mean():.0%} số tuyến chỉ có 1 vụ. Với 1–2 vụ, một vụ nặng là đủ để "
-                   "tuyến trông rất nguy hiểm.")
+        st.caption(f"{(tuyen['so_vu'] == 1).mean():.0%} số tuyến chỉ có 1 vụ. Với 1–2 vụ, một vụ nặng là đủ đẩy "
+                   "chỉ số của tuyến lên cao, dù đó có thể chỉ là ngẫu nhiên.")
     with phai, st.container(border=True, height="stretch"):
         st.subheader("Giữ bao nhiêu tuyến ở mỗi ngưỡng")
         dong = pd.DataFrame([{"nguong": n, "so_tuyen": int((tuyen["so_vu"] >= n).sum()),
@@ -124,7 +124,8 @@ with tab_pb:
     q1, q3 = np.percentile(v, [25, 75])
     st.caption(f"Độ lệch {so(v.skew(), 2)}. IQR: Q1 = {so(q1, 2)}, Q3 = {so(q3, 2)}, ngưỡng trên "
                f"{so(q3 + 1.5 * (q3 - q1), 2)}; {int((v > q3 + 1.5 * (q3 - q1)).sum())} tuyến vượt ngưỡng. "
-               "Các tuyến vượt ngưỡng là tuyến nguy hiểm thật, nên không xoá mà lấy log để giảm ảnh hưởng.")
+               "Các tuyến vượt ngưỡng có số nạn nhân cao thật trong dữ liệu, không phải lỗi nhập, nên không xoá mà lấy log "
+               "để giảm ảnh hưởng.")
 
 with tab_tt:
     nn = np.sort((chon["so_chet"] + chon["so_bi_thuong"]).to_numpy())[::-1]

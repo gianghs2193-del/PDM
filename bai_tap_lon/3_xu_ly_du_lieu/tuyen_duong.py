@@ -1,4 +1,4 @@
-"""Bước 2, tiền xử lý: tạo bảng tuyến đường theo năm.
+"""Bước 3, xử lý dữ liệu: tạo bảng tuyến đường theo năm.
 
 Mục đích: xác định tuyến đường nào nguy hiểm, trung bình, ít nguy hiểm. Đơn vị phân tích đổi từ
 một vụ sang một tuyến, nên bước này:
@@ -18,7 +18,7 @@ Chỉ số nguy hiểm = (số người chết + số người bị thương) / 
 Lưu ý: dữ liệu không có lưu lượng xe và chiều dài tuyến, nên "nguy hiểm" ở đây nghĩa là
 "nhiều người bị nạn được ghi nhận", không phải nguy cơ trên mỗi lượt xe.
 
-Đầu vào  : tien_xu_ly.tai_nan_loi_sach
+Đầu vào  : tien_xu_ly.tai_nan_loi_sach (bước 2, bai_tap_lon/2_tien_xu_ly)
 Đầu ra   : tien_xu_ly.ten_duong_chuan (tên gốc -> tên chuẩn), tien_xu_ly.tuyen_nam (+ .csv);
            kiem_tra_tuyen_duong.txt (cũng in ra màn hình)
 """
@@ -67,7 +67,8 @@ def chuan_hoa(ten) -> str | None:
         return None
     m = re.match(r"^(quoc lo|ql|q l)\s*([0-9]+[a-z]?|[ivx]+)\b", s)
     if m:
-        so = {"i": "1", "ii": "2", "v": "5", "x": "10"}.get(m.group(2), m.group(2))
+        so = {"i": "1", "ii": "2", "iii": "3", "iv": "4", "v": "5", "vi": "6", "vii": "7", "viii": "8", "ix": "9",
+              "x": "10"}.get(m.group(2), m.group(2))
         return "ql1a" if so == "1" else f"ql{so}"
     m = re.match(r"^(duong tinh|tinh lo|dt|tl)\s*([0-9]+[a-z]?)\b", s)
     if m:
@@ -210,3 +211,4 @@ if __name__ == "__main__":
         import traceback
         traceback.print_exc()
         print(f"KẾT THÚC: LỖI sau {time.perf_counter() - bat_dau:.1f} giây")
+        sys.exit(1)

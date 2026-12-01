@@ -1,4 +1,4 @@
-"""Thu thập dữ liệu: tai nạn giao thông đường bộ Việt Nam (2020 – 8 tháng 2022)
+"""Thu thập dữ liệu: tai nạn giao thông đường bộ Việt Nam (15/12/2019 – 14/08/2022)
 
 Thực hiện các bước 4–7 của quy trình thu thập dữ liệu:
     4. Thu thập   : tải 3 file Excel từ Google Drive (nếu chưa có), đọc tiêu đề 2 dòng
@@ -183,7 +183,7 @@ def doc_sheet(path: Path, sheet: str = "DSTN") -> pd.DataFrame:
 
 
 # Bước 5. Tích hợp
-def chuan_lucdo(df: pd.DataFrame, ma: str, ten_file: str) -> pd.DataFrame:
+def chuan_luoc_do(df: pd.DataFrame, ma: str, ten_file: str) -> pd.DataFrame:
     """Chọn thuộc tính, đổi tên, đồng nhất kiểu. Cột không có ở nguồn này -> để trống (NA)."""
     can = {goc for goc, *_ in THUOC_TINH}
     lay = [(goc, moi) for goc, moi, *_ in THUOC_TINH if goc in df.columns]
@@ -484,7 +484,7 @@ def main() -> None:
             for d in tap_con:
                 log.info("    %s", d)
             bc += tap_con
-        phan.append(chuan_lucdo(goc, ma, ten))
+        phan.append(chuan_luoc_do(goc, ma, ten))
         log.info("    Xong nguồn %s: %s bản ghi, %d/%d thuộc tính (%.1f giây)", ma, f"{len(goc):,d}",
                  len(co_cot[ma]), len(THUOC_TINH), time.perf_counter() - t0)
 
@@ -495,6 +495,7 @@ def main() -> None:
     bc.append(f"[5] Tích hợp: {len(THUOC_TINH)} thuộc tính chung + 3 cột truy vết (nguon, file_goc, dong_goc)"
               f" -> {len(df):,d} bản ghi")
     for ma, *_ in NGUON:
+        # chỉ liệt kê thuộc tính thiếu khi nguồn thiếu ít; nguồn 2022 thiếu 44 cột nên không liệt kê
         bc.append(f"    {ma}: có {len(co_cot[ma])}/{len(THUOC_TINH)} thuộc tính"
                   + (f"; thiếu: {', '.join(t[1] for t in THUOC_TINH if t[1] not in co_cot[ma])}"
                      if len(co_cot[ma]) < len(THUOC_TINH) and len(co_cot[ma]) > 20 else ""))

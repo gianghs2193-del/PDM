@@ -44,7 +44,7 @@ with phai:
         st.markdown("**Không thu thập**")
         st.markdown(
             "- **Thông tin cá nhân**: họ tên, ngày sinh, địa chỉ, SĐT, biển số, chủ phương tiện. "
-            "Gần như trống và không cần cho phân tích; bỏ đi để bảo vệ quyền riêng tư.\n"
+            "Không cần cho phân tích; bỏ để bảo vệ quyền riêng tư.\n"
             "- **Văn bản tự do, cột trùng nghĩa**: tóm tắt diễn biến, thiệt hại bằng chữ.\n"
             "- **Hành chính**: STT, đơn vị gửi/nhận báo cáo, bảo hiểm, tiền phạt."
         )

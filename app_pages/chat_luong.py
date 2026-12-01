@@ -74,19 +74,21 @@ with trai:
     st.dataframe(hop_le, hide_index=True, alt="Kết quả kiểm tra tính hợp lệ")
 with phai:
     st.subheader("Trùng lặp")
+    noi_dung = df.columns.difference(["nguon", "file_goc", "dong_goc", *COT_CO, "gio_so", "thang", "cap_duong"])
+    trung_hoan_toan = int(df.duplicated(subset=noi_dung).sum())
     st.dataframe(
         pd.DataFrame(
-            [("Trùng hoàn toàn mọi thuộc tính", 7), ("Trùng theo khoá", 22), ("Trùng giữa 2 nguồn khác nhau", 0)],
+            [("Trùng hoàn toàn mọi thuộc tính", trung_hoan_toan), ("Trùng theo khoá", int(df["co_trung_khoa"].sum()))],
             columns=["Loại", "Số bản ghi"],
         ),
         hide_index=True,
         alt="Số bản ghi trùng lặp",
     )
-    st.caption("Tỉ lệ trùng 0,07%. 7 bản ghi trùng hoàn toàn đều nằm trong 22 bản ghi trùng theo khoá.")
+    st.caption(f"Tỉ lệ trùng theo khoá {so(df['co_trung_khoa'].mean() * 100, 2)}%.")
 
 st.subheader("Ngoại lai thiệt hại")
 st.markdown(f"Thiệt hại có trung vị **{th.median():g} triệu đồng**, 99% số vụ không quá "
-            f"**{th.quantile(.99):g} triệu**. Hai vụ dưới đây nhiều khả năng do nhập sai:")
+            f"**{th.quantile(.99):g} triệu**. {int((th > 10_000).sum())} vụ dưới đây nhiều khả năng do nhập sai:")
 st.dataframe(
     df.loc[th > 10_000, ["nguon", "dong_goc", "ngay", "tinh", "huyen", "phan_loai", "so_chet", "so_bi_thuong",
                          "thiet_hai"]],
@@ -96,7 +98,7 @@ st.dataframe(
         "tinh": "Tỉnh", "huyen": "Huyện", "phan_loai": "Phân loại", "so_chet": "Chết", "so_bi_thuong": "Bị thương",
         "thiet_hai": st.column_config.NumberColumn("Thiệt hại (triệu đồng)", format="localized"),
     },
-    alt="Hai vụ có thiệt hại bất thường",
+    alt="Các vụ có thiệt hại bất thường",
 )
 
 with st.expander("Báo cáo kiểm tra đầy đủ (kiem_tra.txt)", icon=":material/description:"):

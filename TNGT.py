@@ -1,4 +1,4 @@
-
+"""App Streamlit của dự án: tai nạn giao thông đường bộ Việt Nam (Nhóm 6)."""
 import sys
 
 import streamlit as st
@@ -36,7 +36,7 @@ trang = st.navigation(
 )
 
 with st.sidebar:
-    st.caption("Môn Khai phá dữ liệu · Bài tập lớn")
+    st.caption("Môn Khai thác dữ liệu · Bài tập lớn")
     st.caption("Nguồn: hệ thống báo cáo TNGT đường bộ của lực lượng CSGT")
 
 trang.run()

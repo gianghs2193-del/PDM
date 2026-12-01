@@ -31,7 +31,7 @@ TOI_THIEU_HUAN_LUYEN_LAI = 30
 
 def tai_mo_hinh(duong_dan: Path = FILE_MO_HINH) -> dict:
     if not Path(duong_dan).exists():
-        raise FileNotFoundError(f"Chưa có {duong_dan.name}. Chạy mo_hinh_tuyen.py trước.")
+        raise FileNotFoundError(f"Chưa có {Path(duong_dan).name}. Chạy mo_hinh_tuyen.py trước.")
     return joblib.load(duong_dan)
 
 

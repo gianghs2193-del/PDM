@@ -22,8 +22,8 @@ bai_tap_lon/
   csdl.py                   đọc / ghi PostgreSQL (hoặc SQLite)
   1_thu_thap_du_lieu/       Bước 1 – thu_thap.py: tải, tích hợp 3 năm, kiểm tra, từ điển dữ liệu
   2_tien_xu_ly/             Bước 2 – tien_xu_ly.py: làm sạch, chuẩn hoá
-                            Bước 3 – tuyen_duong.py: chuẩn hoá tên đường, gộp theo tuyến × năm
-  3_mo_hinh_tuyen/          Bước 4 – mo_hinh_tuyen.py: chọn K, K-Means, đánh giá, lưu mô hình
+  3_xu_ly_du_lieu/          Bước 3 – tuyen_duong.py: chuẩn hoá tên đường, gộp theo tuyến × năm
+  4_mo_hinh_tuyen/          Bước 4 – mo_hinh_tuyen.py: chọn K, K-Means, đánh giá, lưu mô hình
                             gan_nhan.py: dùng mô hình đã lưu để gán nhãn và theo dõi
 ```
 
@@ -47,8 +47,8 @@ set PDM_CSDL=sqlite:///D:/PDM/tngt.db
 ```
 .venv\Scripts\python bai_tap_lon\1_thu_thap_du_lieu\thu_thap.py
 .venv\Scripts\python bai_tap_lon\2_tien_xu_ly\tien_xu_ly.py
-.venv\Scripts\python bai_tap_lon\2_tien_xu_ly\tuyen_duong.py
-.venv\Scripts\python bai_tap_lon\3_mo_hinh_tuyen\mo_hinh_tuyen.py
+.venv\Scripts\python bai_tap_lon\3_xu_ly_du_lieu\tuyen_duong.py
+.venv\Scripts\python bai_tap_lon\4_mo_hinh_tuyen\mo_hinh_tuyen.py
 .venv\Scripts\streamlit run TNGT.py
 ```
 
@@ -56,7 +56,7 @@ Kết quả lưu trong các schema `thu_thap`, `tien_xu_ly`, `mo_hinh_tuyen`, m�
 
 ## Dùng mô hình đã lưu
 
-`mo_hinh_tuyen.py` lưu `bai_tap_lon/3_mo_hinh_tuyen/mo_hinh_k_means.joblib` (mô hình, thứ tự nhãn, hai ngưỡng, tỉ lệ nhãn lúc huấn luyện, phiên bản scikit-learn), rồi nạp lại và kiểm tra gán đúng 446/446 tuyến.
+`mo_hinh_tuyen.py` lưu `bai_tap_lon/4_mo_hinh_tuyen/mo_hinh_k_means.joblib` (mô hình, thứ tự nhãn, hai ngưỡng, tỉ lệ nhãn lúc huấn luyện, phiên bản scikit-learn), rồi nạp lại và kiểm tra gán đúng 446/446 tuyến.
 
 ```python
 from gan_nhan import gan_nhan, gan_nhan_bang, theo_doi
@@ -64,8 +64,8 @@ gan_nhan(so_chet=20, so_bi_thuong=40, so_thang=12, so_vu=30)   # "Nguy hiểm"
 ```
 
 ```
-.venv\Scripts\python bai_tap_lon\3_mo_hinh_tuyen\gan_nhan.py --vu 30 --chet 20 --bi-thuong 40 --thang 12
-.venv\Scripts\python bai_tap_lon\3_mo_hinh_tuyen\gan_nhan.py --file tuyen_moi.csv
+.venv\Scripts\python bai_tap_lon\4_mo_hinh_tuyen\gan_nhan.py --vu 30 --chet 20 --bi-thuong 40 --thang 12
+.venv\Scripts\python bai_tap_lon\4_mo_hinh_tuyen\gan_nhan.py --file tuyen_moi.csv
 ```
 
 File CSV cần các cột `so_vu, so_chet, so_bi_thuong, so_thang`. Tuyến có ít vụ hơn mức tối thiểu (10 vụ cho 32 tháng, tỉ lệ theo số tháng: 8 tháng cần 3 vụ) nhận nhãn "Chưa đủ dữ liệu". App Streamlit có trang **Gán nhãn tuyến mới** làm việc tương tự.

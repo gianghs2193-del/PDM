@@ -1,6 +1,6 @@
 """Bước 4: mô hình K-Means xếp tuyến đường vào ba mức Ít nguy hiểm, Trung bình, Nguy hiểm.
 
-Đơn vị: tuyến = tỉnh × tên đường đã chuẩn hoá (bước 2, tuyen_duong.py).
+Đơn vị: tuyến = tỉnh × tên đường đã chuẩn hoá (bước 3, bai_tap_lon/3_xu_ly_du_lieu/tuyen_duong.py).
 Chỉ số nguy hiểm = số nạn nhân (chết + bị thương) mỗi tháng. Dữ liệu không có lưu lượng xe và chiều dài tuyến,
 nên "nguy hiểm" = nhiều người bị nạn được ghi nhận, không phải nguy cơ trên mỗi lượt xe.
 
@@ -13,11 +13,11 @@ nên "nguy hiểm" = nhiều người bị nạn được ghi nhận, không ph�
     Kèm nhãn của cách chia 3 nhóm bằng nhau (nhan_chia_deu) để so ở [E].
 [A2] HỒ SƠ TỪNG CỤM: số tuyến, số vụ, chết, bị thương (Kruskal–Wallis), tuyến nhóm Nguy hiểm,
     nhóm của mỗi tuyến qua từng năm (cùng ngưỡng của cả giai đoạn) và số tuyến chuyển nhóm.
-[E] ĐÁNH GIÁ (chương 6): so K-Means với AHC (Ward, average), GMM và chia 3 nhóm đều trên cùng tuyến, cùng đặc trưng:
+[E] ĐÁNH GIÁ: so K-Means với AHC (Ward, average), GMM và chia 3 nhóm đều trên cùng tuyến, cùng đặc trưng:
     cỡ cụm, silhouette, Davies–Bouldin, Calinski–Harabasz, ARI so với K-Means, độ bền 2020 -> 2021
     (gán nhãn riêng năm báo cáo 2020 và 2021 rồi so: tỉ lệ giữ nguyên nhãn, kappa có trọng số);
     đánh giá theo nghiệp vụ: phần người chết nhóm Nguy hiểm nắm giữ, số năm mỗi tuyến nguy hiểm giữ nhãn.
-[F] LƯU MÔ HÌNH (chương 7): mo_hinh_k_means.joblib (mô hình, thứ tự nhãn, ngưỡng, tỉ lệ nhãn lúc huấn luyện);
+[F] LƯU MÔ HÌNH: mo_hinh_k_means.joblib (mô hình, thứ tự nhãn, ngưỡng, tỉ lệ nhãn lúc huấn luyện);
     nạp lại bằng gan_nhan.py, gán lại toàn bộ tuyến và kiểm tra khớp 100%.
 
 Đầu vào  : tien_xu_ly.tuyen_nam
@@ -42,7 +42,7 @@ from sklearn.mixture import GaussianMixture
 
 GOC = Path(__file__).resolve().parent
 sys.path.insert(0, str(GOC.parent))
-sys.path.insert(0, str(GOC.parent / "2_tien_xu_ly"))
+sys.path.insert(0, str(GOC.parent / "3_xu_ly_du_lieu"))
 import csdl  # noqa: E402
 from tuyen_duong import SO_THANG  # noqa: E402
 from gan_nhan import FILE_MO_HINH, gan_nhan_mang, tai_mo_hinh  # noqa: E402
@@ -325,3 +325,4 @@ if __name__ == "__main__":
         import traceback
         traceback.print_exc()
         print(f"KẾT THÚC: LỖI sau {time.perf_counter() - bat_dau:.1f} giây")
+        sys.exit(1)

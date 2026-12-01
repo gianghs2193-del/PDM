@@ -7,7 +7,7 @@ df = doc_du_lieu()
 
 st.title(":material/traffic: Tai nạn giao thông đường bộ Việt Nam")
 st.markdown(
-    "Dự án khai phá dữ liệu trên **33 nghìn vụ tai nạn** được ghi nhận từ 15/12/2019 đến 14/08/2022. "
+    "Dự án khai thác dữ liệu trên **33 nghìn vụ tai nạn** được ghi nhận từ 15/12/2019 đến 14/08/2022. "
     "Mục tiêu là xếp các tuyến đường (tỉnh × tên đường) vào ba mức Ít nguy hiểm / Trung bình / Nguy hiểm "
     "bằng phân cụm K-Means trên số nạn nhân mỗi tháng."
 )
@@ -36,7 +36,7 @@ with trai:
             },
             index=range(1, 4),
         ),
-        alt="Ba câu hỏi phân tích và kỹ thuật khai phá",
+        alt="Ba câu hỏi phân tích và kỹ thuật khai thác",
     )
 
 with phai:
@@ -46,7 +46,7 @@ with phai:
             ("Bước 1 · Thu thập dữ liệu", "Tải, đọc, tích hợp 3 file Excel; kiểm tra chất lượng; lưu trữ"),
             ("Bước 2 · Tiền xử lý", "Trùng lặp, thiếu, chuẩn hoá tên tuyến, giá trị bất thường, định dạng"),
             ("Bước 3 · Xử lý dữ liệu", "Gộp vụ thành tuyến, thống kê, EDA, tạo đặc trưng nạn nhân/tháng"),
-            ("Bước 4 · Mô hình", "K-Means k = 3: chọn K, huấn luyện, đánh giá, gán nhãn tuyến"),
+            ("Bước 4 · Mô hình hoá", "K-Means k = 3: chọn K, huấn luyện, đánh giá, gán nhãn tuyến"),
         ]:
             with st.container(horizontal=True, vertical_alignment="center"):
                 st.markdown(f"**{ten}**")

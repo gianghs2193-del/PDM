@@ -120,6 +120,7 @@ def ghi(df: pd.DataFrame, schema: str, ten: str) -> None:
         cn.execute(text(f"DELETE FROM {bang_k} WHERE bang = :t"), {"t": ten})
         kieu.to_sql(BANG_KIEU, cn, schema=schema, if_exists="append", index=False, method=_chep_copy)
 
+
 def _bang_kieu(df: pd.DataFrame, ten: str) -> pd.DataFrame:
     return pd.DataFrame({"bang": ten, "cot": df.columns, "kieu": [str(k) for k in df.dtypes]})
 

@@ -1,7 +1,7 @@
 """Bước 2 – Tiền xử lý: so dữ liệu thô với dữ liệu đã làm sạch.
 
 Đọc bảng thu_thap.bang_loi (thô) và tien_xu_ly.tai_nan_loi_sach, tai_nan_mo_rong_sach, ten_duong_chuan (sạch)
-do bai_tap_lon/2_tien_xu_ly/tien_xu_ly.py và tuyen_duong.py ghi vào CSDL.
+do bai_tap_lon/2_tien_xu_ly/tien_xu_ly.py và bai_tap_lon/3_xu_ly_du_lieu/tuyen_duong.py ghi vào CSDL.
 """
 import sys
 from pathlib import Path
@@ -17,6 +17,7 @@ from du_lieu import so  # noqa: E402
 KHOA = ["nguon", "dong_goc"]
 KHONG_RO = "Không rõ"
 B2 = GOC / "2_tien_xu_ly"
+B3 = GOC / "3_xu_ly_du_lieu"
 
 
 @st.cache_data(show_spinner="Đang đọc dữ liệu...")
@@ -26,7 +27,7 @@ def doc(schema: str, ten: str) -> pd.DataFrame | None:
 
 @st.cache_data
 def doc_txt(ten: str) -> str | None:
-    p = B2 / ten
+    p = B2 / ten if (B2 / ten).exists() else B3 / ten
     return p.read_text(encoding="utf-8") if p.exists() else None
 
 

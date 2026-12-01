@@ -1,6 +1,6 @@
 """Bước 4 – Mô hình hoá: kết quả phân cụm tuyến đường bằng K-Means (k = 3).
 
-Đọc các bảng schema mo_hinh_tuyen do bai_tap_lon/3_mo_hinh_tuyen/mo_hinh_tuyen.py ghi vào CSDL.
+Đọc các bảng schema mo_hinh_tuyen do bai_tap_lon/4_mo_hinh_tuyen/mo_hinh_tuyen.py ghi vào CSDL.
 """
 import sys
 from pathlib import Path
@@ -13,7 +13,7 @@ import streamlit as st
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "bai_tap_lon"))
 import csdl  # noqa: E402
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "bai_tap_lon" / "3_mo_hinh_tuyen"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "bai_tap_lon" / "4_mo_hinh_tuyen"))
 import gan_nhan as gn  # noqa: E402
 from du_lieu import THANG, so, ten_dep  # noqa: E402
 
@@ -36,7 +36,7 @@ def mo_hinh() -> dict | None:
 
 st.title(":material/route: Phân cụm tuyến đường")
 if tuyen is None:
-    st.warning("Chưa có kết quả. Chạy `bai_tap_lon/3_mo_hinh_tuyen/mo_hinh_tuyen.py` trước rồi tải lại trang.")
+    st.warning("Chưa có kết quả. Chạy `bai_tap_lon/4_mo_hinh_tuyen/mo_hinh_tuyen.py` trước rồi tải lại trang.")
     st.stop()
 
 tuyen = tuyen.assign(tuyen=lambda d: d["ten_chuan"].map(ten_dep),
